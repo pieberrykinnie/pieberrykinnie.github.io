@@ -48,8 +48,11 @@ this way.
 
 ## Deploying
 
-Settings → Pages → Deploy from a branch → `main` → `/ (root)`, and turn on **Enforce
-HTTPS** while you are there. Commit and you have deployed.
+Settings → Pages → Source is **GitHub Actions**. Push to `main` and
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds, validates and
+publishes. A failing check means nothing is published, rather than a broken page going
+live — on that setting Pages serves only what a workflow uploads, so a workflow that
+merely validates leaves the site unpublished.
 
 Do not delete `.nojekyll`. It is what stops Jekyll dropping the entire `_ds/` tree and
 serving the site unstyled. Full reasoning, the file manifest and the routing notes are in
@@ -81,24 +84,27 @@ share and some give up on a large file, which costs you the preview entirely.
 
 ## Generated files
 
-Three things are derived rather than hand-written. After changing anything, run:
+| Output | From | Committed? |
+| --- | --- | --- |
+| `works/`, `journal/`, `record/`, `toolbox/`, `letter/`, `sitemap.xml` | `index.html` + `content/` | No — built in CI |
+| `vendor/icons.js` | icons named across `content/` and `index.html` | Yes |
+| `vendor/fonts/` | the families in the design system's token sheet | Yes |
+
+The route pages are a pure function of the repo with no network involved, so CI builds
+them on every deploy. Nothing to run, nothing to forget, and one word in `index.html` no
+longer touches sixteen files.
+
+`vendor/` is committed because generating it needs the Iconify API and Google Fonts, and
+a third party being down must never block a deploy — the reason it is vendored at all.
+After referencing a new icon:
 
 ```bash
 python tools/build.py
 ```
 
-and commit what it writes. CI fails if the output is stale, so forgetting turns the
-build red rather than quietly breaking a page.
-
-| Output | From |
-| --- | --- |
-| `works/`, `journal/`, `record/`, `toolbox/`, `letter/`, `sitemap.xml` | `index.html` + `content/` |
-| `vendor/icons.js` | icons named across `content/` and `index.html` |
-| `vendor/fonts/` | the families in the design system's token sheet |
-
-Fonts are the exception: `python tools/sync_fonts.py` re-downloads every weight and the
-families change roughly never, so `build.py` leaves them alone. Pass `--fonts` to include
-them, or `--check` to see what is stale without writing.
+That fetches it and rebuilds the route pages locally. CI fails if an icon is referenced
+but unvendored. Fonts change roughly never; `--fonts` includes them, `--check` reports
+staleness without writing.
 
 The route files exist because GitHub Pages cannot rewrite: a client-routed path only
 answers 200 if a file sits at it. Each is a copy of `index.html` with its own title,

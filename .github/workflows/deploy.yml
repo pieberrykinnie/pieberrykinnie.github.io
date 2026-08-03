@@ -45,24 +45,10 @@ jobs:
       - name: Validate content, assets and metadata
         run: python .github/scripts/validate_site.py
 
-      # Ship the site, not the repository. Anchored excludes (leading /) only match at
-      # the root, so content/posts/*.md and content/README.md still ship — the Markdown
-      # is fetched at runtime and dropping it would empty the Journal.
+      # Ships the site, not the repository, and asserts the files that must be in the
+      # artifact are actually there before anything is uploaded.
       - name: Stage the files that should be served
-        run: |
-          mkdir -p _site
-          rsync -a \
-            --exclude='/.git' \
-            --exclude='/.github' \
-            --exclude='/tools' \
-            --exclude='/_site' \
-            --exclude='/README.md' \
-            --exclude='/DEPLOY.md' \
-            --exclude='/.gitignore' \
-            --exclude='/.gitattributes' \
-            ./ _site/
-          echo "--- staged ---"
-          ls -A _site
+        run: python tools/stage_site.py
 
       - uses: actions/upload-pages-artifact@v3
         with:

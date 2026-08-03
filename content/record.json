@@ -50,7 +50,7 @@
     ],
     "link": {
       "label": "Read the guide →",
-      "href": "#/journal/undergraduate-research-guide"
+      "href": "/journal/undergraduate-research-guide/"
     },
     "publications": []
   },
@@ -68,7 +68,7 @@
       "tech": [],
       "link": {
         "label": "Open the CSSA Website sheet →",
-        "href": "#/works/cssa-website"
+        "href": "/works/cssa-website/"
       }
     }
   ],

@@ -1,0 +1,27 @@
+name: Validate
+
+# The site has no build step, so nothing else would ever catch a malformed content file.
+# index.html's loader swallows fetch and parse errors into an empty object, which means a
+# broken JSON renders as a blank screen rather than a failure. This is the safety net.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate content, assets and metadata
+        run: python .github/scripts/validate_site.py

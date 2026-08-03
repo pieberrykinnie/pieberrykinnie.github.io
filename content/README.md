@@ -17,14 +17,38 @@ content/posts/<slug>.md      one journal entry, frontmatter + Markdown
 
 Add an entry: write `content/posts/<slug>.md`, then add `"<slug>"` to the array in
 `content/posts/index.json`. Order in the array does not matter; the Journal sorts by
-`date` descending. The slug becomes the URL: `#/journal/<slug>`.
+`date` descending. The slug becomes the URL: `/journal/<slug>`. That is the whole
+workflow — the Journal builds its filter strip from the distinct `category` values and
+collects `tags` into the topic list on its own.
 
 Frontmatter keys: `title`, `date` (YYYY-MM-DD), `category`, `tags` ([a, b]),
 `summary`, `featured` (optional, defaults to false). Only the most recent entry with
 `featured: true` appears in the featured panel.
 
+```
+---
+title: Guide to Undergraduate Research in Computer Science
+date: 2025-10-24
+category: Research
+tags: [guide, research]
+summary: Finally, a guide to doing undergraduate research.
+featured: true
+---
+```
+
+Every key matters. The parser fails soft: an entry whose frontmatter it cannot read
+still renders, but titled by its slug, dated nothing and categorised "Notes", with no
+summary and no tags. `.github/scripts/validate_site.py` checks the block on every push
+so that failure cannot reach the site quietly.
+
 Supported Markdown: `##`–`#####` headings, lists (ordered and unordered), fenced code,
 blockquotes, horizontal rules, images, links, bold, italic, inline code.
+
+Images are written the usual way and resolve against the site root, not the entry:
+
+```
+![Alt text](images/journal/diagram.png)
+```
 
 ## Projects
 
@@ -65,7 +89,7 @@ of entries in one shape — the resume block used across the whole screen:
   "dates": "May 2025 – Aug 2025",
   "bullets": ["What you did.", "What came of it."],
   "tech": ["PyTorch", "Python"],
-  "link": { "label": "Open the sheet →", "href": "#/works/cssa-website" }
+  "link": { "label": "Open the sheet →", "href": "/works/cssa-website" }
 }
 ```
 

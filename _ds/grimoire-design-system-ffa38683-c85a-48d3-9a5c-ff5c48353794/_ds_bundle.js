@@ -201,24 +201,12 @@ const GLYPHS = {
   hourglass: "game-icons:hourglass",
   orb: "game-icons:orb-direction"
 };
-const GR_ICON_BASE = "https://api.iconify.design";
-const grIconUrl = (id, color) => `${GR_ICON_BASE}/${id.replace(":", "/")}.svg?color=${encodeURIComponent(color)}`;
-
-/* Iconify tints server-side, which needs a literal colour. `currentColor` and CSS
-   variables only exist in the DOM, so we mount a zero-size probe, let the cascade
-   resolve the colour, then request the glyph in it. One extra paint, total
-   reliability — CSS masking is not dependable across the engines this ships to. */
-function grResolve(node, tint) {
-  if (!node) return null;
-  if (/^#|^rgb|^hsl/.test(tint)) return tint;
-  const probe = document.createElement("span");
-  probe.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
-  probe.style.color = tint === "currentColor" ? "inherit" : tint;
-  node.appendChild(probe);
-  const c = getComputedStyle(probe).color;
-  node.removeChild(probe);
-  return c || null;
-}
+/* Glyphs are vendored into vendor/icons.js by tools/sync_icons.py and inlined as SVG.
+   They are stored untinted, so the fill="currentColor" inside each one resolves against
+   this span's colour — the cascade does the tinting, which is what the old server-side
+   tint was emulating. That removed the measure-then-fetch probe, the extra paint it
+   cost, and one network request per icon (sixty on the Toolbox screen alone). */
+const GR_ICONS = (typeof window !== "undefined" && window.__GR_ICONS) || {};
 function Icon({
   name,
   size = 24,
@@ -228,34 +216,35 @@ function Icon({
   style
 }) {
   const id = GLYPHS[name] || name;
-  const ref = React.useRef(null);
-  const [color, setColor] = React.useState(null);
-  React.useLayoutEffect(() => {
-    const c = grResolve(ref.current, tint);
-    if (c) setColor(c);
-  }, [tint]);
+  const glyph = GR_ICONS[id];
+  if (!glyph && typeof console !== "undefined" && !Icon.__warned?.[id]) {
+    (Icon.__warned = Icon.__warned || {})[id] = true;
+    console.warn(`[grimoire] icon "${id}" is not vendored — run: python tools/sync_icons.py`);
+  }
   return /*#__PURE__*/React.createElement("span", {
-    ref: ref,
     className: `gr-icon ${className}`,
     role: "img",
     "aria-label": title || name,
     style: {
+      display: "inline-block",
       width: size,
       height: size,
       lineHeight: 0,
+      ...(tint && tint !== "currentColor" ? { color: tint } : null),
       ...style
     }
-  }, color ? /*#__PURE__*/React.createElement("img", {
-    src: grIconUrl(id, color),
-    alt: "",
+  }, glyph ? /*#__PURE__*/React.createElement("svg", {
+    viewBox: glyph.vb,
     width: size,
     height: size,
+    "aria-hidden": "true",
+    focusable: "false",
     style: {
       display: "block",
       width: "100%",
-      height: "100%",
-      objectFit: "contain"
-    }
+      height: "100%"
+    },
+    dangerouslySetInnerHTML: { __html: glyph.d }
   }) : null);
 }
 Object.assign(__ds_scope, { GLYPHS, Icon });

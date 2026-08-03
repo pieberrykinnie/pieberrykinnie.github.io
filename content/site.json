@@ -4,7 +4,7 @@
   "wordmark": "The Grimoire",
   "sidebarTagline": "Peter Vu",
   "headline": "Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies.",
-  "intro": "I like learning new things and solving hard problems. I have worked across web development, machine learning, game development and competitive programming, and I am looking for my first co-op term starting Summer 2026.",
+  "intro": "I like learning new things and solving hard problems. I have worked across web development, machine learning, game development and competitive programming, and I am looking for my final co-op term starting Summer 2027.",
   "roles": [
     "Software Developer",
     "AI Engineer"
@@ -13,32 +13,32 @@
     {
       "glyph": "vital",
       "label": "GPA",
-      "value": "4.26"
+      "value": "4.21"
     },
     {
       "glyph": "might",
       "label": "Awards",
-      "value": "15000"
+      "value": "$15,000+"
     },
     {
       "glyph": "arcane",
       "label": "Projects",
-      "value": "10"
+      "value": "40+"
     },
     {
       "glyph": "ward",
       "label": "Teaching",
-      "value": "12"
+      "value": "12+"
     },
     {
       "glyph": "swift",
       "label": "Hackathons",
-      "value": "1"
+      "value": "9"
     },
     {
       "glyph": "mana",
       "label": "Leadership",
-      "value": "3"
+      "value": "5"
     }
   ],
   "now": [

@@ -5,12 +5,53 @@ No build step. Commit the folder, turn Pages on, done.
 ## Files that must ship
 
 ```
-index.html      <- rename Portfolio.dc.html to this
-support.js      <- the runtime the page loads
-_ds/            <- the Grimoire design system (tokens, components, bundle)
-content/        <- projects.json and the Markdown journal
-.nojekyll       <- REQUIRED
+index.html            the page itself
+support.js            the runtime the page loads
+404.html              standalone; no support.js, no design system, no CDN
+_ds/                  the Grimoire design system (tokens, components, bundle)
+content/              projects.json and the Markdown journal
+robots.txt            crawl policy, points at the sitemap
+sitemap.xml           one entry; see the Routing note below for why
+og.jpg                2400x1260, the link preview image
+site.webmanifest      install metadata
+favicon.ico           multi-size
+favicon-16x16.png     \
+favicon-32x32.png      | the generated icon set, all referenced from <head>
+apple-touch-icon.png   | or site.webmanifest
+android-chrome-*.png  /
+.nojekyll             REQUIRED
 ```
+
+Plus the vendored runtime and the generated pages:
+
+```
+vendor/react/          React 18.3.1 + ReactDOM, byte-identical to unpkg's
+vendor/icons.js        every icon, inlined as SVG
+vendor/fonts/          Cormorant Garamond and Jost, woff2 + OFL.txt
+works/ journal/        one index.html per route, generated
+record/ toolbox/ letter/
+```
+
+Nothing is fetched from a third party at runtime. Run the checks locally before pushing:
+
+```
+python .github/scripts/validate_site.py
+```
+
+It verifies the files above exist, the content parses, the generated pages are current,
+every referenced icon is vendored, and no stylesheet or script points off-origin.
+`.github/workflows/validate.yml` runs the same thing on every push.
+
+After changing anything, run one command and commit what it writes:
+
+```
+python tools/build.py
+```
+
+It fetches any newly referenced icon and rewrites the route pages and sitemap. Working
+out which individual script applies to which edit is the decision it exists to remove.
+The webfonts are the exception — `python tools/sync_fonts.py` re-downloads every weight,
+and the families change roughly never, so it stays a separate manual step.
 
 ## Why .nojekyll is required
 
@@ -21,19 +62,54 @@ already here — keep it.
 
 ## Setup
 
-1. Rename `Portfolio.dc.html` to `index.html`.
-2. Commit everything above to the branch you publish from.
-3. Settings → Pages → Deploy from a branch → `/ (root)`.
+1. Commit everything above to the branch you publish from.
+2. Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+3. Settings → Pages → **Enforce HTTPS**. On by default for `*.github.io`, worth
+   confirming.
 
-Paths are all relative, so this works at `username.github.io` and at
-`username.github.io/repo` without changes.
+Paths in the page are relative, so it works at `username.github.io` and at
+`username.github.io/repo` without changes. The absolute URLs in the `<head>`
+(`og:image`, `og:url`, `canonical`) and in `robots.txt` and `sitemap.xml` are the
+exception — they are hardcoded to `https://pieberrykinnie.github.io/` because social
+scrapers will not resolve a relative `og:image`. Moving the site to another host or a
+custom domain means updating those.
 
 ## Routing
 
-One page, hash routes: `#/`, `#/works`, `#/works/<slug>`, `#/journal`,
-`#/journal/<slug>`, `#/record`, `#/toolbox`, `#/letter`. Hash routing means deep links
-survive a hard refresh with no 404 page or server rewrite — the reason it was chosen
-over one HTML file per section.
+Real paths, with a trailing slash: `/`, `/works/`, `/works/<slug>/`, `/journal/`,
+`/journal/<slug>/`, `/record/`, `/record/<tab>/`, `/toolbox/`, `/letter/`.
+
+GitHub Pages cannot rewrite, so a client-routed path only answers 200 if a file actually
+sits at it. `tools/build_routes.py` writes one — `<route>/index.html`, a copy of
+`index.html` with that route's own `<title>`, description, canonical and Open Graph tags.
+The body is identical, because the router reads `location.pathname` and renders the right
+screen on load. So every route is a genuine 200 with its own metadata, and still no build
+step at deploy time.
+
+Two consequences worth knowing:
+
+**Regenerate after editing.** Adding a project or journal entry adds a route; editing
+`index.html` changes all of them. Run `python tools/build_routes.py` and commit the
+result. Deploy-from-a-branch publishes on push whether or not CI passed, so a forgotten
+run is a live 404 — `validate_site.py` fails on stale output, but only after the fact.
+
+**Trailing slashes are load-bearing.** Pages 301s `/works` to `/works/` when serving a
+directory index, so every internal link, canonical and sitemap entry carries the slash to
+avoid a redirect on every deep link.
+
+Navigation is intercepted: a click on an internal link is handled with `history.pushState`
+so the transition stays in-page, but the `href` is a real URL, so middle-click, ctrl-click
+and "copy link address" all behave normally.
+
+`404.html` covers the rest. If the first path segment is a known route, it stashes the
+path in `sessionStorage` and bounces to `/`, which restores it — that is the safety net
+for a route whose file has not been regenerated yet. Anything else is a genuine typo and
+gets the not-found page. It refuses to act on a path that does not start with a single
+`/`, since `//evil.com` would otherwise be an open redirect.
+
+Because paths are now real, every asset reference in `index.html` is root-absolute. A
+relative `src` would resolve against `/works/<slug>/` and 404. This is also what ties the
+site to a root domain — see Setup.
 
 ## Updating content
 
@@ -50,7 +126,14 @@ never edit `index.html` to change words. See `content/README.md` for every schem
 
 `index.html` holds layout, routing and the Markdown reader only.
 
+One exception. The page title and description are not in `content/` — they sit in the
+static `<head>`, because the page renders client-side and every crawler that does not run
+JavaScript sees only that block. They also exist as the `SITE_TITLE` / `SITE_NAME`
+constants further down the same file, which is what the router restores when you navigate
+back to `#/`. Change one, change the other; `validate_site.py` fails the build if they
+drift apart.
+
 ## Artwork
 
-Every cover position is a labelled placeholder. Drop images into the repo and list them
-in a project’s `images` array to replace them.
+Cover placeholders and the `images` array are documented with the rest of the project
+schema in [content/README.md](content/README.md#artwork).

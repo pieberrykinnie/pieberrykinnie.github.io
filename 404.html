@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Peter Vu</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16121d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<!--
+  Deliberately standalone: no support.js, no design system, no CDN. This is the page
+  that has to work when something else has already gone wrong, so it carries its own
+  styles and degrades to system fonts if the webfonts never arrive.
+
+  Paths here are root-absolute, unlike the rest of the site. Pages serves this file for
+  any unmatched depth (/a/b/c), so a relative href would resolve against /a/b/ and miss.
+  That ties the file to a root domain, which is what pieberrykinnie.github.io is.
+
+  It does not auto-redirect. A silent bounce to / hides the fact that a link was broken,
+  which is exactly the thing worth knowing when you land here.
+-->
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.5rem;
+    background: #16121d;
+    color: #f2ede2;
+    font-family: "Jost", "Century Gothic", "Avenir Next", sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  main { max-width: 32rem; text-align: center; }
+  .mark {
+    font-size: .75rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #d0b47b;
+    margin: 0 0 1.75rem;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    line-height: 1.15;
+    color: #e4ce9c;
+    margin: 0 0 1rem;
+  }
+  p { margin: 0 0 1.25rem; color: #c9c2d4; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .875em;
+    background: rgba(76, 66, 96, .55);
+    border: 1px solid rgba(228, 206, 156, .18);
+    border-radius: 3px;
+    padding: .1em .4em;
+    color: #f3e6c4;
+    overflow-wrap: anywhere;
+  }
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(228, 206, 156, .4), transparent);
+    margin: 2rem 0;
+  }
+  a.home {
+    display: inline-block;
+    padding: .75rem 1.75rem;
+    background: linear-gradient(#f3e6c4, #c9a96b);
+    color: #16121d;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: .04em;
+    border-radius: 2px;
+    transition: filter 130ms;
+  }
+  a.home:hover, a.home:focus-visible { filter: brightness(1.08); }
+  :focus-visible { outline: 2px solid #e4ce9c; outline-offset: 3px; }
+  .alt { margin-top: 1.5rem; font-size: .9rem; }
+  .alt a { color: #d0b47b; }
+</style>
+</head>
+<body>
+<main>
+  <p class="mark">The Grimoire</p>
+  <h1>This page was never written</h1>
+  <p>Nothing lives at <code id="path">that address</code>.</p>
+  <div class="rule"></div>
+  <p><a class="home" href="/">Return to The Studio</a></p>
+  <p class="alt">Or reach me at <a href="mailto:vuqh1@myumanitoba.ca">vuqh1@myumanitoba.ca</a>.</p>
+</main>
+<script>
+  /* Every real route has a file on disk, so Pages serves them as 200 and this page is
+     never involved. It still runs for two cases: a route whose file has not been
+     regenerated yet, and a genuine typo.
+
+     For the first, stash the path and bounce to / — index.html reads it back and
+     restores the URL, so the visitor lands where they meant to. For the second, the
+     path is not a route and the message below stands.
+
+     Anything not starting with a single / is ignored: "//evil.com" is a protocol
+     relative URL and would be an open redirect. */
+  (function () {
+    var ROUTES = ["works", "journal", "record", "toolbox", "letter"];
+    var path = location.pathname;
+    var head = path.replace(/^\/+/, "").split("/")[0];
+
+    if (path.charAt(0) === "/" && path.charAt(1) !== "/" && ROUTES.indexOf(head) !== -1) {
+      try {
+        sessionStorage.setItem("gm:redirect", path + location.search + location.hash);
+        location.replace("/");
+        return;
+      } catch (e) { /* private mode: fall through and show the page */ }
+    }
+
+    /* textContent, not innerHTML — the path is attacker-controlled by definition. */
+    var el = document.getElementById("path");
+    if (el) el.textContent = path + location.search;
+  })();
+</script>
+</body>
+</html>

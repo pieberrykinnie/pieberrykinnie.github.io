@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+
+# Tooling
+.claude/
+.aider*
+node_modules/
+*.log
+npm-debug.log*
+
+# The generators in tools/ are Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local scratch — never publish
+/tmp/
+/scratch/
+*.local
+
+# Nothing here is built, so there is no dist/ or build/ to ignore. If that ever
+# changes, the deploy is "commit the folder" and a build output would ship as-is.

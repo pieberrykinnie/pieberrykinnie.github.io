@@ -1,0 +1,67 @@
+name: Build, validate and deploy
+
+# Pages is set to the GitHub Actions source, which means it serves exactly what a
+# workflow uploads and nothing else. This file is the deploy — without an artifact
+# upload the site is unpublished, however green the checks are.
+#
+# Validation runs before the upload on purpose. A failing check now means nothing is
+# published, rather than a broken page going live and CI reporting it afterwards, which
+# is what deploy-from-a-branch allowed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a running deploy; a half-finished publish is worse than a slow one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The route pages and sitemap are a pure function of index.html and content/, with
+      # no network involved, so CI builds them and they are not committed. vendor/ is
+      # deliberately NOT built here: sync_icons.py calls the Iconify API, and a third
+      # party being down must never be able to block a deploy. That is the whole point
+      # of vendoring it in the first place.
+      - name: Generate the route pages and sitemap
+        run: python tools/build_routes.py
+
+      - name: Validate content, assets and metadata
+        run: python .github/scripts/validate_site.py
+
+      # Ships the site, not the repository, and asserts the files that must be in the
+      # artifact are actually there before anything is uploaded.
+      - name: Stage the files that should be served
+        run: python tools/stage_site.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # Pull requests build and validate, but only main publishes.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

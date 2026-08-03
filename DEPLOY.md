@@ -42,16 +42,20 @@ It verifies the files above exist, the content parses, the generated pages are c
 every referenced icon is vendored, and no stylesheet or script points off-origin.
 `.github/workflows/validate.yml` runs the same thing on every push.
 
-After changing anything, run one command and commit what it writes:
+The route pages and `sitemap.xml` are built in CI and are not committed, so publishing a
+post is: write the Markdown, add the slug to `index.json`, commit. Nothing to remember.
+
+`vendor/` is the exception and **is** committed. Run this after referencing a new icon:
 
 ```
 python tools/build.py
 ```
 
-It fetches any newly referenced icon and rewrites the route pages and sitemap. Working
-out which individual script applies to which edit is the decision it exists to remove.
-The webfonts are the exception — `python tools/sync_fonts.py` re-downloads every weight,
-and the families change roughly never, so it stays a separate manual step.
+It fetches any newly vendored icon and rebuilds the route pages for local preview. CI
+deliberately does not run `sync_icons.py`: it calls the Iconify API, and a third party
+being down must never be able to block a deploy — which is the reason the icons are
+vendored at all. The webfonts are the same, via `python tools/sync_fonts.py`, and change
+roughly never.
 
 ## Why .nojekyll is required
 
@@ -62,13 +66,23 @@ already here — keep it.
 
 ## Setup
 
-1. Commit everything above to the branch you publish from.
-2. Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
-3. Settings → Pages → **Enforce HTTPS**. On by default for `*.github.io`, worth
-   confirming.
+Settings → Pages → Source must be **GitHub Actions**, not Deploy from a branch. On that
+setting Pages serves exactly what a workflow uploads, so
+`.github/workflows/deploy.yml` is the deploy — it builds the route pages, validates,
+and publishes the artifact. Push to `main` and that runs; there is nothing to do by hand.
 
-Paths in the page are relative, so it works at `username.github.io` and at
-`username.github.io/repo` without changes. The absolute URLs in the `<head>`
+A workflow that only validates will leave the site **unpublished** on this setting. The
+green check is not the deploy; the artifact is.
+
+Also worth confirming: Settings → Pages → **Enforce HTTPS**, on by default for
+`*.github.io`.
+
+The consequence of Actions publishing is that the repository is no longer byte-for-byte
+what is served. `tools/` and the docs stay out of the artifact, and the generated route
+pages are built during the run rather than committed.
+
+Paths in the page are root-absolute, so the site is tied to a root domain. The absolute
+URLs in the `<head>`
 (`og:image`, `og:url`, `canonical`) and in `robots.txt` and `sitemap.xml` are the
 exception — they are hardcoded to `https://pieberrykinnie.github.io/` because social
 scrapers will not resolve a relative `og:image`. Moving the site to another host or a

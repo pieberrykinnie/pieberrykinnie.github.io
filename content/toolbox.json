@@ -1,0 +1,254 @@
+{
+  "tabs": [
+    {
+      "id": "all",
+      "glyph": "cauldron",
+      "label": "All Tools"
+    },
+    {
+      "id": "web",
+      "glyph": "gate",
+      "label": "Web"
+    },
+    {
+      "id": "data",
+      "glyph": "orb",
+      "label": "Data"
+    },
+    {
+      "id": "other",
+      "glyph": "swords",
+      "label": "Other"
+    }
+  ],
+  "summary": [
+    {
+      "glyph": "mana",
+      "label": "Languages",
+      "value": "11"
+    },
+    {
+      "glyph": "arcane",
+      "label": "Frameworks",
+      "value": "12"
+    },
+    {
+      "glyph": "ward",
+      "label": "Engines",
+      "value": "3"
+    },
+    {
+      "glyph": "swift",
+      "label": "Deploy Targets",
+      "value": "3"
+    }
+  ],
+  "note": "Always adding. The list is current as of this term.",
+  "tools": [
+    {
+      "name": "HTML",
+      "icon": "html5",
+      "group": "web"
+    },
+    {
+      "name": "CSS",
+      "icon": "css",
+      "group": "web"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript",
+      "group": "web"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript",
+      "group": "web"
+    },
+    {
+      "name": "React",
+      "icon": "react",
+      "group": "web"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs",
+      "group": "web"
+    },
+    {
+      "name": "Astro",
+      "icon": "astro",
+      "group": "web"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "tailwindcss",
+      "group": "web"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs",
+      "group": "web"
+    },
+    {
+      "name": "Express",
+      "icon": "express",
+      "group": "web"
+    },
+    {
+      "name": "Flask",
+      "icon": "flask",
+      "group": "web"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi",
+      "group": "web"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql",
+      "group": "web"
+    },
+    {
+      "name": "SQLite",
+      "icon": "sqlite",
+      "group": "web"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker",
+      "group": "web"
+    },
+    {
+      "name": "Vercel",
+      "icon": "vercel",
+      "group": "web"
+    },
+    {
+      "name": "AWS EC2",
+      "icon": "amazonec2",
+      "group": "web"
+    },
+    {
+      "name": "Python",
+      "icon": "python",
+      "group": "data"
+    },
+    {
+      "name": "R",
+      "icon": "r",
+      "group": "data"
+    },
+    {
+      "name": "PyTorch",
+      "icon": "pytorch",
+      "group": "data"
+    },
+    {
+      "name": "Keras",
+      "icon": "keras",
+      "group": "data"
+    },
+    {
+      "name": "Hugging Face",
+      "icon": "huggingface",
+      "group": "data"
+    },
+    {
+      "name": "Streamlit",
+      "icon": "streamlit",
+      "group": "data"
+    },
+    {
+      "name": "Milvus",
+      "icon": "milvus",
+      "group": "data"
+    },
+    {
+      "name": "RStudio",
+      "icon": "rstudioide",
+      "group": "data"
+    },
+    {
+      "name": "Java",
+      "icon": "openjdk",
+      "group": "other"
+    },
+    {
+      "name": "C++",
+      "icon": "cplusplus",
+      "group": "other"
+    },
+    {
+      "name": "C",
+      "icon": "c",
+      "group": "other"
+    },
+    {
+      "name": "Ruby",
+      "icon": "ruby",
+      "group": "other"
+    },
+    {
+      "name": "Common Lisp",
+      "icon": "commonlisp",
+      "group": "other"
+    },
+    {
+      "name": "Unity",
+      "icon": "unity",
+      "group": "other"
+    },
+    {
+      "name": "Godot",
+      "icon": "godotengine",
+      "group": "other"
+    },
+    {
+      "name": "GameMaker",
+      "icon": "gamemaker",
+      "group": "other"
+    },
+    {
+      "name": "Git",
+      "icon": "git",
+      "group": "other"
+    },
+    {
+      "name": "Jira",
+      "icon": "jira",
+      "group": "other"
+    },
+    {
+      "name": "Trello",
+      "icon": "trello",
+      "group": "other"
+    },
+    {
+      "name": "Markdown",
+      "icon": "markdown",
+      "group": "other"
+    },
+    {
+      "name": "LaTeX",
+      "icon": "latex",
+      "group": "other"
+    },
+    {
+      "name": "OpenAPI",
+      "icon": "openapiinitiative",
+      "group": "other"
+    },
+    {
+      "name": "Linux",
+      "icon": "linux",
+      "group": "other"
+    },
+    {
+      "name": "Neovim",
+      "icon": "neovim",
+      "group": "other"
+    }
+  ]
+}

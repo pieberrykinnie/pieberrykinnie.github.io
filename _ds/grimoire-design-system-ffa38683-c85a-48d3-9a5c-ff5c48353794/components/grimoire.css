@@ -1,0 +1,208 @@
+/* Grimoire — component styling. Shipped to consumers via styles.css.
+   Every value keys off a token; nothing hard-codes a colour. */
+
+/* ── Ornate panel ─────────────────────────────────────────────────────────── */
+/* display:grid, not block: the single body child must stretch on BOTH axes, or a
+   panel stretched by a flex/grid parent paints its frame fill in the leftover band. */
+.gr-panel{position:relative;display:grid;background:var(--grad-gold-frame);padding:var(--bw-frame);clip-path:var(--clip-panel);box-shadow:var(--elev-panel)}
+.gr-panel--quiet{background:var(--gold-a40);padding:1px}
+.gr-panel--flush{box-shadow:none}
+/* An inset well is nested INSIDE a framed panel, so it drops the 2px gold gradient to
+   a 1px hairline. The hairline MUST be a filled+clipped parent, not a box-shadow ring:
+   clip-path clips box-shadow, so a rectangular ring loses its corners to the chamfer.
+   That in turn requires an opaque base under the body's translucent gradient, or the
+   gold composites through the whole fill. */
+.gr-panel--inset{background:var(--gold-a40);padding:1px;box-shadow:none}
+.gr-panel__body{position:relative;background:var(--surface-panel);clip-path:var(--clip-panel);padding:var(--pad-panel);backdrop-filter:var(--blur-panel)}
+.gr-panel--tight .gr-panel__body{padding:var(--pad-panel-tight)}
+.gr-panel--solid .gr-panel__body{background:var(--surface-panel-solid);backdrop-filter:none}
+.gr-panel--inset .gr-panel__body{background:var(--surface-panel-inset),var(--plum-800);box-shadow:var(--inset-well)}
+.gr-panel__corners{position:absolute;inset:7px;pointer-events:none;background-repeat:no-repeat;background-image:linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300)),linear-gradient(var(--gold-300),var(--gold-300));background-size:1px 17px,17px 1px,1px 17px,17px 1px,1px 17px,17px 1px,1px 17px,17px 1px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;opacity:.85}
+.gr-panel__title{font:var(--type-heading);color:var(--text-title);letter-spacing:var(--ls-title);margin:0 0 var(--sp-5);text-align:center;text-shadow:var(--glow-text-gold)}
+
+/* ── Title banner (gold capsule) ───────────────────────────────────────────── */
+.gr-banner{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-4);min-height:var(--h-banner);max-width:100%;padding:var(--sp-4) var(--sp-11);background:var(--grad-banner);border:var(--bw-frame) solid var(--border-frame);border-radius:var(--r-pill);box-shadow:var(--elev-float),var(--bevel-top);color:var(--text-title);font:var(--type-title);letter-spacing:var(--ls-title);text-shadow:var(--glow-text-gold);text-align:center;text-wrap:balance}
+.gr-banner--sm{min-height:40px;padding:var(--sp-3) var(--sp-8);font:var(--type-heading)}
+.gr-banner__count{color:var(--text-muted);font-family:var(--font-numeral);font-size:.72em}
+
+/* ── Ribbon heading (angled, left-anchored) ────────────────────────────────── */
+.gr-ribbon{display:inline-flex;align-items:center;min-height:var(--h-ribbon);max-width:100%;padding:var(--sp-4) var(--sp-12) var(--sp-4) var(--sp-8);background:var(--grad-banner);clip-path:var(--clip-ribbon);color:var(--text-title);font:var(--type-title);letter-spacing:var(--ls-title);box-shadow:var(--shadow-panel-sm);text-shadow:var(--glow-text-gold)}
+.gr-ribbon__drop{font-size:1.5em;line-height:.7;margin-right:.06em;color:var(--text-title-bright)}
+.gr-ribbon--night{background:linear-gradient(180deg,rgba(7,51,68,.9),rgba(4,26,43,.92))}
+
+/* ── Divider ───────────────────────────────────────────────────────────────── */
+.gr-divider{display:flex;align-items:center;gap:var(--sp-4);width:100%}
+.gr-divider__rule{flex:1;height:1px;background:var(--grad-gold-rule)}
+.gr-divider__mark{width:7px;height:7px;background:var(--gold-200);transform:rotate(45deg);box-shadow:var(--glow-gold)}
+.gr-divider--plain .gr-divider__rule{background:var(--grad-gold-rule-quiet)}
+.gr-divider--vertical{flex-direction:column;width:1px;height:100%}
+.gr-divider--vertical .gr-divider__rule{width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold-500) 14%,var(--gold-200) 50%,var(--gold-500) 86%,transparent)}
+
+/* ── Menu plates ───────────────────────────────────────────────────────────── */
+.gr-menu{display:flex;flex-direction:column;gap:var(--gap-plate);width:100%;min-width:0}
+.gr-menu__label{font:var(--type-plate);font-family:var(--font-display);color:var(--text-title);text-align:center;padding:var(--pad-plate-y) var(--pad-plate-x);margin-top:var(--sp-7);background:var(--surface-plate);border-radius:var(--r-xs);box-shadow:var(--bevel-plate);letter-spacing:var(--ls-title)}
+.gr-menu__label:first-child{margin-top:0}
+.gr-item{position:relative;display:flex;align-items:center;gap:var(--sp-5);width:100%;padding:var(--pad-plate-y) var(--pad-plate-x);background:var(--surface-plate);border:0;border-radius:var(--r-xs);box-shadow:var(--bevel-plate);color:var(--text-on-plate);font:var(--type-plate);letter-spacing:var(--ls-plate);text-align:center;justify-content:center;cursor:pointer;transition:background var(--dur-fast) var(--ease-plate),transform var(--dur-fast) var(--ease-plate),color var(--dur-fast) var(--ease-plate)}
+.gr-item::before,.gr-item::after{content:"";position:absolute;top:50%;width:6px;height:6px;background:var(--gold-300);transform:translateY(-50%) rotate(45deg);opacity:0;transition:opacity var(--dur-fast) var(--ease-plate)}
+.gr-item::before{left:8px}
+.gr-item::after{right:8px}
+.gr-item:hover{background:var(--surface-plate-hover);transform:var(--lift-hover)}
+.gr-item:hover::before,.gr-item:hover::after{opacity:.6}
+.gr-item:active{transform:var(--sink-press);filter:var(--dim-press)}
+.gr-item[aria-current=true],.gr-item.is-active{background:var(--surface-plate-active);color:var(--text-on-plate-active);box-shadow:var(--bevel-plate-active),var(--shadow-panel-sm);transform:none}
+.gr-item[aria-current=true]::before,.gr-item[aria-current=true]::after,.gr-item.is-active::before,.gr-item.is-active::after{opacity:1;background:var(--gold-500)}
+.gr-item:disabled,.gr-item[aria-disabled=true]{color:var(--text-disabled);cursor:not-allowed;background:var(--surface-plate);transform:none;filter:none}
+.gr-item:disabled::before,.gr-item:disabled::after{opacity:0}
+.gr-item__lead{display:flex;flex-shrink:0}
+.gr-item__meta{margin-left:auto;font-family:var(--font-numeral);font-size:var(--fs-caption);color:var(--text-muted);letter-spacing:var(--ls-numeral)}
+.gr-item[aria-current=true] .gr-item__meta,.gr-item.is-active .gr-item__meta{color:var(--steel-600)}
+
+/* ── Tab strip (icon tabs) ─────────────────────────────────────────────────── */
+.gr-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-3);background:var(--surface-panel-inset);border:1px solid var(--border-quiet);border-radius:var(--r-sm);min-width:0}
+.gr-tabs--rail{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
+.gr-tabs--rail::-webkit-scrollbar{display:none}
+.gr-tabs--rail>*{flex:0 0 auto}
+.gr-tab{position:relative;display:grid;place-items:center;width:var(--size-tab);height:var(--size-tab);flex-shrink:0;background:var(--surface-slot);border:1px solid var(--border-quiet);border-radius:var(--r-sm);color:var(--parchment-200);cursor:pointer;transition:filter var(--dur-fast) var(--ease-plate),background var(--dur-fast) var(--ease-plate)}
+.gr-tab:hover{filter:var(--brighten-hover)}
+.gr-tab:active{filter:var(--dim-press)}
+.gr-tab[aria-selected=true]{background:var(--surface-slot-active);border-color:var(--border-select);box-shadow:var(--glow-select-soft);color:var(--aqua-100)}
+.gr-tabs__nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-4);padding:var(--sp-2) var(--sp-5);color:var(--text-body);font:var(--type-plate)}
+
+/* ── Action bar (beveled shields) ──────────────────────────────────────────── */
+.gr-actionbar{display:flex;gap:var(--sp-3);align-items:flex-end;flex-wrap:wrap;min-width:0}
+.gr-actionbar--rail{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;padding-bottom:var(--sp-2);scrollbar-width:none}
+.gr-actionbar--rail::-webkit-scrollbar{display:none}
+.gr-actionbar--rail>*{flex:0 0 auto}
+.gr-action{position:relative;width:var(--size-action);height:var(--h-action);flex-shrink:0;display:grid;place-items:center;padding:0;background:var(--grad-gold-frame);clip-path:var(--clip-shield);border:0;cursor:pointer;transition:transform var(--dur-fast) var(--ease-plate),filter var(--dur-fast) var(--ease-plate)}
+.gr-action__face{display:grid;place-items:center;width:calc(100% - 4px);height:calc(100% - 4px);clip-path:var(--clip-shield);background:linear-gradient(180deg,rgba(64,55,79,.95),rgba(30,25,39,.96));color:var(--parchment-100);transition:background var(--dur-base) var(--ease-plate),color var(--dur-base) var(--ease-plate)}
+.gr-action:hover{transform:translateY(-3px);filter:var(--brighten-hover)}
+.gr-action:active{transform:translateY(0);filter:var(--dim-press)}
+.gr-action[aria-current=true] .gr-action__face{background:linear-gradient(180deg,var(--steel-200),var(--steel-400));color:var(--plum-900)}
+.gr-action[aria-current=true]{transform:translateY(-6px)}
+.gr-action__pattern{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(115deg,transparent 0 7px,rgba(250,246,238,.05) 7px 8px);clip-path:var(--clip-shield)}
+
+/* ── Stat row ──────────────────────────────────────────────────────────────── */
+.gr-statrow{display:flex;align-items:center;gap:var(--sp-6);flex-wrap:wrap;padding:var(--sp-4) var(--sp-2);border-bottom:1px solid var(--border-hairline);min-width:0}
+.gr-statrow:last-child{border-bottom:0}
+.gr-statrow__label{font:var(--type-label);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--text-muted)}
+.gr-statrow__value{margin-left:auto;font:var(--type-stat);color:var(--text-body);letter-spacing:var(--ls-numeral);font-variant-numeric:tabular-nums}
+.gr-statrow--info .gr-statrow__value{color:var(--text-info)}
+.gr-statrow--sm{padding:var(--sp-3) var(--sp-2)}
+.gr-statrow--sm .gr-statrow__value{font-size:var(--fs-stat-sm)}
+.gr-statrow__delta{font:var(--type-caption);color:var(--intent-positive);margin-left:var(--sp-4)}
+
+/* ── Medallion (gold-ringed round icon) ───────────────────────────────────── */
+.gr-medallion{position:relative;display:grid;place-items:center;width:var(--size-medallion);height:var(--size-medallion);flex-shrink:0;border-radius:var(--r-pill);background:radial-gradient(circle at 34% 26%,rgba(76,66,96,.95),rgba(22,18,29,.96));box-shadow:0 0 0 2px var(--gold-400),inset 0 1px 0 var(--light-a16),var(--shadow-panel-sm)}
+.gr-medallion--sm{width:var(--size-medallion-sm);height:var(--size-medallion-sm)}
+.gr-medallion--lg{width:76px;height:76px}
+.gr-medallion__rank{position:absolute;bottom:-4px;right:-4px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 4px;border-radius:var(--r-pill);background:var(--plum-900);box-shadow:0 0 0 1.5px var(--gold-400);font:var(--fw-medium) var(--fs-key)/1 var(--font-numeral);color:var(--gold-100)}
+
+/* ── Resource bar ──────────────────────────────────────────────────────────── */
+.gr-resource{display:flex;align-items:center;gap:var(--sp-5)}
+.gr-resource__stack{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.gr-resource__head{display:flex;align-items:baseline;gap:var(--sp-4);font-family:var(--font-numeral);font-size:var(--fs-stat-sm);color:var(--text-body);letter-spacing:var(--ls-numeral);text-shadow:var(--glow-text-ink)}
+.gr-resource__max{color:var(--text-faint);font-size:.8em}
+.gr-resource__track{height:var(--h-bar);border-radius:var(--r-pill);background:rgba(22,18,29,.6);box-shadow:var(--inset-track);overflow:hidden}
+.gr-resource__fill{height:100%;border-radius:var(--r-pill);transition:width var(--dur-slow) var(--ease-out)}
+.gr-resource--vital .gr-resource__fill{background:var(--grad-vital);box-shadow:var(--glow-vital)}
+.gr-resource--mana .gr-resource__fill{background:var(--grad-mana);box-shadow:var(--glow-mana)}
+.gr-resource--xp .gr-resource__fill{background:var(--grad-xp);box-shadow:var(--glow-gold)}
+
+/* ── Radial gauge ──────────────────────────────────────────────────────────── */
+.gr-gauge{position:relative;display:grid;place-items:center}
+.gr-gauge__ticks{position:absolute;inset:0;border-radius:var(--r-pill)}
+.gr-gauge__inner{display:grid;place-items:center;gap:var(--sp-1);text-align:center}
+.gr-gauge__value{font:var(--type-stat-xl);color:var(--parchment-50);letter-spacing:var(--ls-numeral);text-shadow:var(--glow-text-ink)}
+.gr-gauge__unit{font-size:.42em;color:var(--parchment-200)}
+.gr-gauge__sub{font:var(--type-caption);font-family:var(--font-numeral);color:var(--text-muted);letter-spacing:var(--ls-numeral)}
+
+/* ── Slots ─────────────────────────────────────────────────────────────────── */
+.gr-slotgrid{display:grid;gap:var(--gap-slot);min-width:0}
+.gr-slotgrid--fluid{grid-template-columns:repeat(auto-fill,minmax(var(--size-slot),1fr));justify-items:center}
+.gr-slot{position:relative;display:grid;place-items:center;width:var(--size-slot);height:var(--size-slot);padding:0;background:var(--surface-slot);border:1px solid var(--border-slot);border-radius:var(--r-slot);box-shadow:var(--inset-slot);cursor:pointer;transition:transform var(--dur-base) var(--ease-plate),box-shadow var(--dur-base) var(--ease-plate),background var(--dur-base) var(--ease-plate)}
+.gr-slot--sm{width:var(--size-slot-sm);height:var(--size-slot-sm)}
+.gr-slot--lg{width:96px;height:96px}
+.gr-slot:hover{background:var(--grad-plate-hover);transform:var(--lift-hover)}
+.gr-slot:active{transform:var(--sink-press);filter:var(--dim-press)}
+.gr-slot[aria-selected=true]{background:var(--surface-slot-active);border-color:var(--border-select);box-shadow:var(--glow-select),var(--inset-slot);transform:scale(var(--scale-pop))}
+.gr-slot--empty{cursor:default;background:rgba(22,18,29,.34);border-style:dashed;border-color:var(--border-hairline)}
+.gr-slot--empty:hover{transform:none;background:rgba(22,18,29,.34)}
+.gr-slot__art{width:72%;height:72%;display:grid;place-items:center;filter:drop-shadow(0 2px 4px rgba(10,6,16,.6))}
+.gr-slot__count{position:absolute;bottom:3px;left:6px;font:var(--fw-medium) var(--fs-caption)/1 var(--font-numeral);color:var(--parchment-50);text-shadow:0 1px 3px rgba(10,6,16,.95),0 0 2px rgba(10,6,16,.9)}
+.gr-slot__badge{position:absolute;top:2px;right:4px;font:var(--fw-medium) var(--fs-label)/1 var(--font-ui);color:var(--aqua-200);text-shadow:var(--glow-text-ink)}
+.gr-slot__filigree{position:absolute;inset:3px;border-radius:calc(var(--r-slot) - 2px);pointer-events:none;background-repeat:no-repeat;background-image:linear-gradient(var(--gold-a40),var(--gold-a40)),linear-gradient(var(--gold-a40),var(--gold-a40)),linear-gradient(var(--gold-a40),var(--gold-a40)),linear-gradient(var(--gold-a40),var(--gold-a40));background-size:1px 11px,11px 1px,1px 11px,11px 1px;background-position:4px 4px,4px 4px,calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px)}
+
+/* ── Keycap ────────────────────────────────────────────────────────────────── */
+.gr-keyhint{display:inline-flex;align-items:center;gap:var(--sp-4);color:var(--parchment-100);font:var(--type-plate);text-shadow:var(--glow-text-ink)}
+.gr-keyhint--reverse{flex-direction:row-reverse}
+.gr-key{display:inline-grid;place-items:center;min-width:var(--size-key);height:var(--size-key);padding:0 var(--sp-3);background:var(--surface-key);border-radius:var(--r-key);box-shadow:0 2px 0 rgba(10,6,16,.5),inset 0 -2px 0 rgba(155,145,127,.35);color:var(--plum-950);font:var(--fw-medium) var(--fs-key)/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-shadow:none}
+.gr-key--wide{min-width:48px}
+
+/* ── Name tag (white capsule with notch) ──────────────────────────────────── */
+.gr-nametag{position:relative;display:inline-flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-7);background:var(--surface-tag);border-radius:var(--r-lg);box-shadow:var(--elev-tag);color:var(--text-on-tag);font:var(--type-plate)}
+.gr-nametag--dark{background:var(--plum-900);color:var(--parchment-100);box-shadow:var(--elev-tag),var(--bevel-gold-quiet)}
+.gr-nametag::after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.gr-nametag--flat::after{display:none}
+.gr-nametag--up::after{top:-5px;bottom:auto}
+
+/* ── Button ────────────────────────────────────────────────────────────────── */
+/* The frame is PADDING on the button and the face fills it — same construction as
+   .gr-panel / .gr-panel__body. The face owns the button's inner padding; putting it
+   on the button instead makes the face's width:100% resolve against the content box. */
+.gr-btn{position:relative;display:inline-flex;align-items:stretch;justify-content:center;padding:var(--bw-frame);border:0;background:var(--grad-gold-frame);clip-path:var(--clip-panel-sm);color:inherit;cursor:pointer;font:var(--type-plate);transition:transform var(--dur-fast) var(--ease-plate),filter var(--dur-fast) var(--ease-plate)}
+.gr-btn__face{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-4);width:100%;padding:var(--sp-5) var(--sp-9);background:var(--surface-plate);clip-path:var(--clip-panel-sm);color:var(--text-on-plate);letter-spacing:var(--ls-plate);transition:background var(--dur-fast) var(--ease-plate),color var(--dur-fast) var(--ease-plate)}
+.gr-btn:hover{transform:var(--lift-hover);filter:var(--brighten-hover)}
+.gr-btn:active{transform:var(--sink-press);filter:var(--dim-press)}
+.gr-btn--primary .gr-btn__face{background:var(--surface-plate-active);color:var(--text-on-plate-active)}
+/* Glass is the blur, not the alpha: the face is 88% opaque so the clipped gold parent
+   reads as a 1px chamfered edge rather than compositing through, and backdrop-filter
+   still blurs the scene behind. */
+.gr-btn--ghost{background:var(--gold-a40);padding:var(--bw-frame)}
+.gr-btn--ghost .gr-btn__face{background:rgba(22,18,29,.88);backdrop-filter:var(--blur-scrim)}
+.gr-btn--danger .gr-btn__face{background:linear-gradient(180deg,var(--rose-500),var(--rose-600));color:var(--parchment-50)}
+.gr-btn--sm{font:var(--type-label)}
+.gr-btn--sm .gr-btn__face{padding:var(--sp-3) var(--sp-6)}
+.gr-btn--block{width:100%}
+.gr-btn:disabled{cursor:not-allowed;transform:none;filter:none;background:var(--gold-a20)}
+.gr-btn:disabled .gr-btn__face{color:var(--text-disabled);background:var(--surface-plate)}
+
+/* ── Tag chip ──────────────────────────────────────────────────────────────── */
+.gr-chip{display:inline-flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-5);background:rgba(76,66,96,.55);border:1px solid var(--border-quiet);border-radius:var(--r-pill);color:var(--parchment-200);font:var(--type-caption);letter-spacing:var(--ls-caps);text-transform:uppercase}
+.gr-chip--info{color:var(--text-info);border-color:rgba(143,227,240,.4);background:rgba(58,151,171,.16)}
+.gr-chip--gold{color:var(--gold-100);border-color:var(--gold-400);background:rgba(179,145,82,.16)}
+.gr-chip--rose{color:var(--rose-200);border-color:rgba(217,81,94,.5);background:rgba(176,58,70,.18)}
+.gr-chip--plain{text-transform:none;letter-spacing:var(--ls-body);font:var(--type-caption)}
+
+/* ── Field ─────────────────────────────────────────────────────────────────── */
+.gr-field{display:flex;flex-direction:column;gap:var(--sp-3);width:100%}
+.gr-field__label{font:var(--type-label);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--text-title)}
+/* Same construction as the inset panel: filled+clipped shell traces the chamfer, and
+   the input is opaque (--plum-950 IS rgba(22,18,29) at full alpha) so no gold bleeds. */
+.gr-field__shell{position:relative;background:var(--gold-a40);padding:1px;clip-path:var(--clip-panel-sm);transition:background var(--dur-fast) var(--ease-soft)}
+.gr-field__shell:focus-within{background:var(--gold-300)}
+.gr-field__input{display:block;width:100%;padding:var(--sp-5) var(--sp-6);background:var(--plum-950);border:0;clip-path:var(--clip-panel-sm);color:var(--parchment-50);font:var(--type-body);box-shadow:var(--inset-track)}
+.gr-field__input::placeholder{color:var(--text-faint)}
+.gr-field__input:focus{outline:none}
+.gr-field textarea.gr-field__input{min-height:120px;resize:vertical;line-height:var(--lh-body)}
+.gr-field__hint{font:var(--type-caption);color:var(--text-muted)}
+.gr-field--invalid .gr-field__shell{background:var(--rose-400)}
+.gr-field--invalid .gr-field__hint{color:var(--rose-300)}
+
+/* ── Icon ──────────────────────────────────────────────────────────────────── */
+.gr-icon{display:inline-block;flex-shrink:0;vertical-align:middle}
+
+/* ── Coarse pointer & reduced motion ──────────────────────────────────────────
+   Touch devices latch :hover after a tap, so the lift/brighten deltas read as
+   a stuck state. Kill them and guarantee the 44px tap floor instead. */
+@media (hover:none){
+  .gr-item:hover,.gr-slot:hover,.gr-btn:hover,.gr-action:hover,.gr-tab:hover{transform:none;filter:none}
+  .gr-item:hover{background:var(--surface-plate)}
+  .gr-item:hover::before,.gr-item:hover::after{opacity:0}
+  .gr-slot:hover{background:var(--surface-slot)}
+  .gr-item,.gr-btn,.gr-tab,.gr-action,.gr-slot{min-height:var(--tap-min)}
+  .gr-btn--sm{min-height:var(--tap-min)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important;scroll-behavior:auto !important}
+  .gr-item:hover,.gr-slot:hover,.gr-btn:hover,.gr-action:hover{transform:none}
+}

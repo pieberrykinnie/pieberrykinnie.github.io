@@ -1,0 +1,76 @@
+{
+  "name": "Peter Vu",
+  "legalName": "Quoc Hoang Vu",
+  "wordmark": "The Grimoire",
+  "sidebarTagline": "Peter Vu",
+  "headline": "Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies.",
+  "intro": "I like learning new things and solving hard problems. I have worked across web development, machine learning, game development and competitive programming, and I am looking for my first co-op term starting Summer 2026.",
+  "roles": [
+    "Software Developer",
+    "AI Engineer"
+  ],
+  "stats": [
+    {
+      "glyph": "vital",
+      "label": "GPA",
+      "value": "4.26"
+    },
+    {
+      "glyph": "might",
+      "label": "Awards",
+      "value": "15000"
+    },
+    {
+      "glyph": "arcane",
+      "label": "Projects",
+      "value": "10"
+    },
+    {
+      "glyph": "ward",
+      "label": "Teaching",
+      "value": "12"
+    },
+    {
+      "glyph": "swift",
+      "label": "Hackathons",
+      "value": "1"
+    },
+    {
+      "glyph": "mana",
+      "label": "Leadership",
+      "value": "3"
+    }
+  ],
+  "now": [
+    "Third year of an Honours Computer Science degree. Grading and teaching assistant work alongside coursework.",
+    "Applying for a first co-op term, Summer 2026. Software developer and game programmer roles preferred."
+  ],
+  "recentPosition": [
+    "AI Research and Engineering Intern at PIXTA Vietnam, Summer 2025. Built machine learning pipelines and evaluation metrics, and ran fine-tuning experiments on image generation models."
+  ],
+  "worksIntro": "Things built for hackathons, courses, student groups and quality of life. Each entry opens a sheet with the full account.",
+  "journalIntro": "Technical writeups, course reflections and guides for other students.",
+  "about": [
+    "I grew up interested in mathematics and programming and could not have pictured doing anything else. I have worked in web development, game development, machine learning, data analytics, cybersecurity and competitive programming, and every course and project has been worth the time.",
+    "My finish line is the point where I know enough to help raise the next generation of Computer Science students to be better than I am. Until then I write student guides, take teaching assistant work, and explain course content to classmates.",
+    "Away from code I eat well, nap often and watch films. My GitHub is named for Pieberry, the protagonist of Witch Spring."
+  ],
+  "contact": {
+    "email": "vuqh1@myumanitoba.ca",
+    "location": "Winnipeg, Manitoba",
+    "links": [
+      {
+        "icon": "simple-icons:github",
+        "label": "pieberrykinnie",
+        "full": "github.com/pieberrykinnie",
+        "href": "https://github.com/pieberrykinnie"
+      },
+      {
+        "icon": "simple-icons:linkedin",
+        "label": "petervu298",
+        "full": "linkedin.com/in/petervu298",
+        "href": "https://linkedin.com/in/petervu298"
+      }
+    ]
+  }
+}

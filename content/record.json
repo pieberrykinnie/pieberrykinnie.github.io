@@ -1,0 +1,92 @@
+{
+  "work": [
+    {
+      "title": "AI Research & Engineering Intern",
+      "org": "PIXTA Vietnam",
+      "location": "Hanoi, Vietnam",
+      "dates": "May 2025 – Aug 2025",
+      "bullets": [
+        "Built machine learning pipelines and the evaluation metrics used to score their output.",
+        "Ran fine-tuning experiments on image generation models and reported the results to the team.",
+        "Stood proofs of concept up quickly and explained the findings to non-technical stakeholders."
+      ],
+      "tech": [
+        "PyTorch",
+        "Hugging Face",
+        "Milvus",
+        "Python"
+      ]
+    },
+    {
+      "title": "Teaching Assistant & Grader",
+      "org": "University of Manitoba",
+      "location": "Winnipeg, MB",
+      "dates": "Sep 2023 – Present",
+      "bullets": [
+        "Held twelve appointments across the Computer Science department.",
+        "Marked assignments and exams against departmental rubrics.",
+        "Explained course content to students in labs and office hours."
+      ],
+      "tech": []
+    }
+  ],
+  "study": [
+    {
+      "title": "University of Manitoba",
+      "org": "B.Sc. Honours, Computer Science · Minors in Mathematics and Film Studies",
+      "location": "Winnipeg, MB",
+      "dates": "Sep 2023 – Apr 2027",
+      "bullets": [
+        "Cumulative GPA 4.26 / 4.50.",
+        "15000 in scholarships and awards received to date."
+      ],
+      "tech": []
+    }
+  ],
+  "research": {
+    "interests": [
+      "Applied machine learning: pipelines, evaluation metrics, and fine-tuning image generation models. Grown out of the PIXTA Vietnam internship and carried into coursework.",
+      "I wrote a guide to getting into undergraduate research at the University of Manitoba, for students who want a way in."
+    ],
+    "link": {
+      "label": "Read the guide →",
+      "href": "#/journal/undergraduate-research-guide"
+    },
+    "publications": []
+  },
+  "extracurriculars": [
+    {
+      "title": "Director of Student Affairs",
+      "org": "Computer Science Students’ Association",
+      "location": "Winnipeg, MB",
+      "dates": "May 2024 – Apr 2025",
+      "bullets": [
+        "Wrote the Second Year Guide for students entering the major.",
+        "Rebuilt how the association serves its guides, replacing paged PDFs with rendered Markdown pages.",
+        "Left documentation so future teams can maintain the system and publish more guides."
+      ],
+      "tech": [],
+      "link": {
+        "label": "Open the CSSA Website sheet →",
+        "href": "#/works/cssa-website"
+      }
+    }
+  ],
+  "competitions": [],
+  "coursework": {
+    "university": [
+      {
+        "code": "COMP 1010",
+        "title": "Introductory Computer Science 1",
+        "grade": "A+"
+      }
+    ],
+    "certificates": [
+      {
+        "issuer": "Coursera",
+        "title": "Machine Learning Specialization",
+        "grade": "In progress"
+      }
+    ]
+  }
+}

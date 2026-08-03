@@ -1,0 +1,90 @@
+/* Grimoire — base palette. Sampled from the WitchSpring R reference screenshots.
+   Five families: PLUM (panel chrome), STEEL (active plate), GOLD (frame), PARCHMENT
+   (text), plus scene families HEARTH / NIGHT and the six stat accents. */
+:root {
+  /* PLUM — every panel, plate, slot and scrim is built from this ramp.
+     Translucent by nature: panels sit over a lit 3D scene. */
+  --plum-950: #16121d; /* @kind color */
+  --plum-900: #1e1927; /* @kind color */
+  --plum-800: #272033; /* @kind color */
+  --plum-700: #332b41; /* @kind color */
+  --plum-600: #40374f; /* @kind color */
+  --plum-500: #4c4260; /* @kind color */
+  --plum-400: #5c5170; /* @kind color */
+  --plum-300: #726585; /* @kind color */
+  --plum-200: #8d80a0; /* @kind color */
+
+  /* STEEL — the cool blue-grey of a *selected* menu plate. Used nowhere else. */
+  --steel-100: #dce4e7; /* @kind color */
+  --steel-200: #c4d0d5; /* @kind color */
+  --steel-300: #a6b4bc; /* @kind color */
+  --steel-400: #8a96a0; /* @kind color */
+  --steel-500: #6e7a87; /* @kind color */
+  --steel-600: #55606c; /* @kind color */
+
+  /* GOLD — frames, hairlines, corner filigree, serif titles. Never a fill. */
+  --gold-100: #f3e6c4; /* @kind color */
+  --gold-200: #e4ce9c; /* @kind color */
+  --gold-300: #d0b47b; /* @kind color */
+  --gold-400: #b39152; /* @kind color */
+  --gold-500: #8f7038; /* @kind color */
+  --gold-600: #6b5228; /* @kind color */
+  --gold-700: #4a3819; /* @kind color */
+
+  /* PARCHMENT — warm whites. Body copy is never pure #fff. */
+  --parchment-50: #faf6ee; /* @kind color */
+  --parchment-100: #f2ede2; /* @kind color */
+  --parchment-200: #e3d9c6; /* @kind color */
+  --parchment-300: #c5b9a3; /* @kind color */
+  --parchment-400: #9b917f; /* @kind color */
+
+  /* AQUA — informational / numeric readouts inside panels. */
+  --aqua-100: #ddf7fc; /* @kind color */
+  --aqua-200: #b6ecf6; /* @kind color */
+  --aqua-300: #8fe3f0; /* @kind color */
+  --aqua-400: #5fc8da; /* @kind color */
+  --aqua-500: #3a97ab; /* @kind color */
+
+  /* ROSE — the protagonist crimson. Sparing: emphasis, destructive, accent art. */
+  --rose-200: #f7cfd5; /* @kind color */
+  --rose-300: #f0a7b2; /* @kind color */
+  --rose-400: #d9515e; /* @kind color */
+  --rose-500: #b03a46; /* @kind color */
+  --rose-600: #7e2733; /* @kind color */
+
+  /* HEARTH — warm interior scene: wood, lamplight, cream plaster. */
+  --hearth-100: #f6e8d2; /* @kind color */
+  --hearth-200: #f0dcc0; /* @kind color */
+  --hearth-300: #d9ae80; /* @kind color */
+  --hearth-400: #c08a5e; /* @kind color */
+  --hearth-500: #96603c; /* @kind color */
+  --hearth-600: #6b4128; /* @kind color */
+  --hearth-700: #43281a; /* @kind color */
+
+  /* NIGHT — the cold ritual scene: deep teal water-light with a magenta bloom. */
+  --night-950: #02121f; /* @kind color */
+  --night-900: #041a2b; /* @kind color */
+  --night-700: #073344; /* @kind color */
+  --night-500: #0b5766; /* @kind color */
+  --night-300: #17879a; /* @kind color */
+  --night-bloom: #5a2a45; /* @kind color */
+
+  /* STAT ACCENTS — one hue per attribute, straight from the HUD medallions. */
+  --stat-vital: #c6e56b;  /* @kind color */
+  --stat-mana: #7fd8ee;   /* @kind color */
+  --stat-arcane: #c878e0; /* @kind color */
+  --stat-might: #f2c14e;  /* @kind color */
+  --stat-ward: #cbd8e0;   /* @kind color */
+  --stat-swift: #d89f5e;  /* @kind color */
+
+  /* Alpha utilities — panels, scrims and glass all key off these. */
+  --ink-a90: rgba(22, 18, 29, 0.9); /* @kind color */
+  --ink-a70: rgba(22, 18, 29, 0.7); /* @kind color */
+  --ink-a45: rgba(22, 18, 29, 0.45); /* @kind color */
+  --ink-a20: rgba(22, 18, 29, 0.2); /* @kind color */
+  --light-a16: rgba(250, 246, 238, 0.16); /* @kind color */
+  --light-a08: rgba(250, 246, 238, 0.08); /* @kind color */
+  --gold-a40: rgba(179, 145, 82, 0.4); /* @kind color */
+  --gold-a20: rgba(179, 145, 82, 0.2); /* @kind color */
+  --aqua-a45: rgba(143, 227, 240, 0.45); /* @kind color */
+}

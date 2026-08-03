@@ -1,0 +1,16 @@
+/* Grimoire — webfonts.
+   NOTE: no font binaries were supplied with the source screenshots. Both families
+   below are Google Fonts substitutions chosen for closest match to the reference UI:
+   - Cormorant Garamond ← the high-contrast flared serif used for gold titles
+     ("Expected Results", "Tool Summary", "Weapon Evolution")
+   - Jost ← the geometric humanist sans used for menu plates, body copy and numerals
+     ("Add Training", "Rampaging Nightmare Blade", 4079 / 100100)
+   Swap the @import for local @font-face rules if licensed binaries arrive. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; /* @kind font */
+  --font-ui: "Jost", "Century Gothic", "Avenir Next", sans-serif; /* @kind font */
+  --font-body: var(--font-ui); /* @kind font */
+  --font-numeral: var(--font-ui); /* @kind font */
+}

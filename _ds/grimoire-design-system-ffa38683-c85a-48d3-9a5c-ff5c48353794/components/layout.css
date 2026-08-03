@@ -1,0 +1,111 @@
+/* Grimoire — layout primitives. Narrow-first, no fixed widths, no magic numbers.
+   Split and Grid respond to their CONTAINER (so a Split inside a sidebar
+   collapses even on a wide viewport); Shell responds to the VIEWPORT because
+   page chrome is a viewport-level decision.
+   Breakpoint literals here mirror tokens/layout.css: 640 / 900 / 1024 / 1280. */
+
+/* ── Container ─────────────────────────────────────────────────────────────── */
+.gr-container{width:100%;margin-inline:auto;padding-inline:var(--gutter);min-width:0}
+.gr-container--prose{max-width:calc(var(--w-prose) + 2 * var(--gutter))}
+.gr-container--sm{max-width:calc(var(--w-container-sm) + 2 * var(--gutter))}
+.gr-container--md{max-width:calc(var(--w-container-md) + 2 * var(--gutter))}
+.gr-container--lg{max-width:calc(var(--w-container-lg) + 2 * var(--gutter))}
+.gr-container--xl{max-width:calc(var(--w-container-xl) + 2 * var(--gutter))}
+.gr-container--full{max-width:none}
+.gr-container--flush{padding-inline:0}
+.gr-container--tight{padding-inline:var(--gutter-tight)}
+
+/* ── Stack — vertical rhythm ───────────────────────────────────────────────── */
+.gr-stack{display:flex;flex-direction:column;min-width:0}
+.gr-stack>*{min-width:0}
+.gr-stack--start{align-items:flex-start}
+.gr-stack--center{align-items:center;text-align:center}
+.gr-stack--end{align-items:flex-end}
+.gr-stack--stretch{align-items:stretch}
+.gr-stack--grow>*{flex:1 1 auto}
+.gr-stack--divided>*+*{border-top:1px solid var(--border-hairline);padding-top:var(--gr-stack-gap,var(--sp-6))}
+
+/* ── Cluster — wrapping horizontal row ────────────────────────────────────── */
+.gr-cluster{display:flex;flex-wrap:wrap;align-items:center;min-width:0}
+.gr-cluster--top{align-items:flex-start}
+.gr-cluster--bottom{align-items:flex-end}
+.gr-cluster--baseline{align-items:baseline}
+.gr-cluster--center{justify-content:center}
+.gr-cluster--end{justify-content:flex-end}
+.gr-cluster--between{justify-content:space-between}
+.gr-cluster--fill>*{flex:1 1 auto}
+/* Rail: refuses to wrap, scrolls sideways instead. For icon tabs and slot rows
+   where reflowing would break the reading order. */
+.gr-cluster--rail{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--gold-a40) transparent;-webkit-overflow-scrolling:touch;padding-bottom:var(--sp-2)}
+.gr-cluster--rail>*{flex:0 0 auto;scroll-snap-align:start}
+.gr-cluster--rail::-webkit-scrollbar{height:6px}
+.gr-cluster--rail::-webkit-scrollbar-thumb{background:var(--gold-a40);border-radius:var(--r-pill)}
+.gr-cluster--rail::-webkit-scrollbar-track{background:transparent}
+
+/* ── Grid — auto-fitting columns, no breakpoints needed ───────────────────── */
+.gr-grid{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(var(--gr-grid-min,240px),100%),1fr))}
+.gr-grid--fill{grid-template-columns:repeat(auto-fill,minmax(min(var(--gr-grid-min,240px),100%),1fr))}
+.gr-grid>*{min-width:0}
+.gr-grid--fixed{grid-template-columns:repeat(var(--gr-grid-cols,2),minmax(0,1fr))}
+@media (max-width:639px){.gr-grid--fixed{grid-template-columns:minmax(0,1fr)}}
+
+/* ── Split — two tracks that stack when the CONTAINER gets narrow ─────────── */
+.gr-split{container-type:inline-size;display:block;width:100%;min-width:0}
+.gr-split__row{display:grid;align-items:start;grid-template-columns:minmax(0,1fr);gap:var(--gr-split-gap,var(--gap-section))}
+.gr-split--stretch .gr-split__row{align-items:stretch}
+@container (min-width:640px){
+  .gr-split--at-sm .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gr-split--at-sm.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,280px) minmax(0,1fr)}
+  .gr-split--at-sm.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,280px)}
+}
+@container (min-width:900px){
+  .gr-split--at-md .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gr-split--at-md.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,300px) minmax(0,1fr)}
+  .gr-split--at-md.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,300px)}
+}
+@container (min-width:1180px){
+  .gr-split--at-lg .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .gr-split--at-lg.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,320px) minmax(0,1fr)}
+  .gr-split--at-lg.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,320px)}
+}
+/* No container-query support: fall back to viewport queries at the same stops. */
+@supports not (container-type:inline-size){
+  @media (min-width:640px){.gr-split--at-sm .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr-split--at-sm.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,280px) minmax(0,1fr)}.gr-split--at-sm.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,280px)}}
+  @media (min-width:900px){.gr-split--at-md .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr-split--at-md.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,300px) minmax(0,1fr)}.gr-split--at-md.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,300px)}}
+  @media (min-width:1180px){.gr-split--at-lg .gr-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr-split--at-lg.gr-split--aside-start .gr-split__row{grid-template-columns:var(--gr-split-aside,320px) minmax(0,1fr)}.gr-split--at-lg.gr-split--aside-end .gr-split__row{grid-template-columns:minmax(0,1fr) var(--gr-split-aside,320px)}}
+}
+
+/* ── Shell — app frame. Sidebar on desktop, gold top bar + drawer on phone ── */
+.gr-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "main";min-height:100dvh;position:relative;isolation:isolate}
+.gr-shell__bar{grid-area:bar;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--sp-5);min-height:var(--tap-comfortable);padding:var(--sp-4) var(--gutter);background:var(--surface-panel-solid);border-bottom:1px solid var(--border-frame);box-shadow:var(--shadow-panel-sm)}
+.gr-shell__brand{display:flex;align-items:center;gap:var(--sp-4);font:var(--type-heading);color:var(--text-title);letter-spacing:var(--ls-title);text-shadow:var(--glow-text-gold);min-width:0}
+.gr-shell__brand>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-shell__barend{margin-left:auto;display:flex;align-items:center;gap:var(--sp-4)}
+.gr-shell__trigger{display:grid;place-items:center;width:var(--tap-min);height:var(--tap-min);flex-shrink:0;padding:0;background:var(--gold-a40);border:0;border-radius:var(--r-sm);color:var(--gold-100);cursor:pointer;transition:filter var(--dur-fast) var(--ease-plate)}
+.gr-shell__trigger:active{filter:var(--dim-press)}
+.gr-shell__bars{position:relative;width:18px;height:2px;background:currentColor;border-radius:2px}
+.gr-shell__bars::before,.gr-shell__bars::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px}
+.gr-shell__bars::before{top:-6px}
+.gr-shell__bars::after{top:6px}
+.gr-shell__scrim{position:fixed;inset:0;z-index:40;background:rgba(10,6,16,.66);backdrop-filter:var(--blur-scrim);border:0;padding:0;cursor:pointer;animation:grimoire-fade-in var(--dur-fast) var(--ease-soft)}
+.gr-shell__aside{grid-area:aside;position:fixed;z-index:50;top:0;bottom:0;left:0;width:min(86vw,var(--w-shell-aside));display:flex;flex-direction:column;gap:var(--sp-6);padding:var(--pad-panel);overflow-y:auto;overscroll-behavior:contain;background:var(--surface-panel-solid);border-right:1px solid var(--border-frame);box-shadow:var(--elev-float);transform:translateX(-100%);transition:transform var(--dur-base) var(--ease-out);visibility:hidden}
+.gr-shell.is-open .gr-shell__aside{transform:translateX(0);visibility:visible}
+.gr-shell__main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:var(--gap-section);padding:var(--gutter);padding-bottom:calc(var(--sp-12) + env(safe-area-inset-bottom))}
+.gr-shell--flush .gr-shell__main{padding:0}
+@media (min-width:1024px){
+  .gr-shell{grid-template-columns:var(--w-shell-aside) minmax(0,1fr);grid-template-areas:"aside main"}
+  .gr-shell__bar{display:none}
+  .gr-shell__scrim{display:none}
+  .gr-shell__aside{position:sticky;top:0;height:100dvh;width:auto;transform:none;visibility:visible;transition:none;box-shadow:none}
+}
+@keyframes grimoire-fade-in{from{opacity:0}to{opacity:1}}
+
+/* ── Ratio box — keeps art placeholders from collapsing ───────────────────── */
+/* Media FILLS the box; anything else (a label, an icon, an empty-state note) is
+   centred by the grid. Never absolutely position non-media children here. */
+.gr-ratio{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:var(--gr-ratio,3 / 4);overflow:hidden;min-width:0}
+.gr-ratio>img,.gr-ratio>picture,.gr-ratio>video,.gr-ratio>canvas,.gr-ratio>svg,.gr-ratio>image-slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ── Hide/show by breakpoint. Use sparingly — reflow beats duplication. ───── */
+.gr-only-narrow{display:none}
+@media (max-width:1023px){.gr-only-wide{display:none !important}.gr-only-narrow{display:revert}}

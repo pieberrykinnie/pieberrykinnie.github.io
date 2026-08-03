@@ -1,28 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+
+<!-- The page renders client-side, so every crawler that does not run JavaScript sees
+     only this block. Social scrapers (LinkedIn, Slack, Discord, iMessage, X) are all
+     in that category. Keep the title and description here in sync with SITE_TITLE and
+     SITE_DESCRIPTION in the script at the bottom of this file. -->
+<title>Peter Vu — Software Developer & AI Engineer</title>
+<meta name="description" content="Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies. Work across web development, machine learning, game development and competitive programming.">
+<meta name="author" content="Peter Vu">
+<meta name="theme-color" content="#16121d">
+<link rel="canonical" href="https://pieberrykinnie.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peter Vu">
+<meta property="og:title" content="Peter Vu — Software Developer & AI Engineer">
+<meta property="og:description" content="Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies. Work across web development, machine learning, game development and competitive programming.">
+<meta property="og:url" content="https://pieberrykinnie.github.io/">
+<meta property="og:image" content="https://pieberrykinnie.github.io/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The Studio screen of Peter Vu's portfolio, showing his name, headline and stat panel.">
+<meta property="og:locale" content="en_CA">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Peter Vu — Software Developer & AI Engineer">
+<meta name="twitter:description" content="Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies. Work across web development, machine learning, game development and competitive programming.">
+<meta name="twitter:image" content="https://pieberrykinnie.github.io/og.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Everything this page needs is served from this origin: React, the webfonts and every
+     icon are vendored. No CDN can take the site down, and no third party sees a visitor.
+     support.js resolves its CDN URLs through this map before falling back to the network,
+     so the vendored copies are used without patching the runtime. They are byte-identical
+     to unpkg's, verified against the SRI hashes support.js already carries. -->
+<link rel="stylesheet" href="/vendor/fonts/fonts.css">
+<script>
+  window.__resources = {
+    "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "/vendor/react/react.production.min.js",
+    "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "/vendor/react/react-dom.production.min.js"
+  };
+</script>
+<script src="/vendor/icons.js"></script>
+<script src="/support.js"></script>
 </head>
 <body>
+<noscript>
+  <div style="max-width:34rem;margin:0 auto;padding:3rem 1.5rem;font-family:Georgia,serif;color:#f2ede2;background:#16121d">
+    <h1 style="font-size:2rem;margin:0 0 1rem;color:#e4ce9c">Peter Vu</h1>
+    <p style="line-height:1.6">Computer Science student at the University of Manitoba, minoring in Mathematics and Film Studies. This portfolio renders with JavaScript, which is currently disabled.</p>
+    <p style="line-height:1.6">You can still reach me directly:</p>
+    <ul style="line-height:1.9">
+      <li><a href="mailto:vuqh1@myumanitoba.ca" style="color:#d0b47b">vuqh1@myumanitoba.ca</a></li>
+      <li><a href="https://github.com/pieberrykinnie" style="color:#d0b47b">github.com/pieberrykinnie</a></li>
+      <li><a href="https://linkedin.com/in/petervu298" style="color:#d0b47b">linkedin.com/in/petervu298</a></li>
+    </ul>
+  </div>
+</noscript>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/fonts.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/colors.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/typography.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/layout.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/radius.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/elevation.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/surfaces.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/motion.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/semantic.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/base.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/components/grimoire.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/components/layout.css">
-<link rel="stylesheet" href="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/styles.css">
-<script src="_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/_ds_bundle.js"></script>
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/fonts.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/colors.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/typography.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/spacing.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/layout.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/radius.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/elevation.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/surfaces.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/motion.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/semantic.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/tokens/base.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/components/grimoire.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/components/layout.css">
+<link rel="stylesheet" href="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/styles.css">
+<script src="/_ds/grimoire-design-system-ffa38683-c85a-48d3-9a5c-ff5c48353794/_ds_bundle.js"></script>
 <style>
 body{margin:0;background:var(--surface-void);color:var(--text-body)}
 a{color:var(--text-link)}
@@ -89,10 +147,10 @@ a.gm-quiet:hover{text-decoration:underline}
       <button type="button" onClick="{{ collapseMenu }}" aria-label="Hide the menu" title="Hide the menu" style="flex-shrink:0;display:grid;place-items:center;width:36px;height:36px;background:var(--gold-a40);border:0;border-radius:var(--r-sm);color:var(--gold-100);cursor:pointer;font-size:15px;line-height:1">❮</button>
     </div>
     <nav class="gr-menu" aria-label="Sections">
-      <a class="gr-item {{ navStudio }}" href="#/" aria-current="{{ curStudio }}" style="justify-content:center">The Studio</a>
-      <a class="gr-item {{ navWorks }}" href="#/works" aria-current="{{ curWorks }}" style="justify-content:center">Selected Works</a>
-      <a class="gr-item {{ navJournal }}" href="#/journal" aria-current="{{ curJournal }}" style="justify-content:center">Journal</a>
-      <a class="gr-item {{ navRecord }}" href="#/record" aria-current="{{ curRecord }}" style="justify-content:center">Record</a>
+      <a class="gr-item {{ navStudio }}" href="/" aria-current="{{ curStudio }}" style="justify-content:center">The Studio</a>
+      <a class="gr-item {{ navWorks }}" href="/works/" aria-current="{{ curWorks }}" style="justify-content:center">Selected Works</a>
+      <a class="gr-item {{ navJournal }}" href="/journal/" aria-current="{{ curJournal }}" style="justify-content:center">Journal</a>
+      <a class="gr-item {{ navRecord }}" href="/record/" aria-current="{{ curRecord }}" style="justify-content:center">Record</a>
       <sc-if value="{{ atRecordSection }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--gap-plate);padding-left:18px">
           <sc-for list="{{ recordSubs }}" as="sub" hint-placeholder-count="5">
@@ -100,8 +158,8 @@ a.gm-quiet:hover{text-decoration:underline}
           </sc-for>
         </div>
       </sc-if>
-      <a class="gr-item {{ navToolbox }}" href="#/toolbox" aria-current="{{ curToolbox }}" style="justify-content:center">Toolbox</a>
-      <a class="gr-item {{ navLetter }}" href="#/letter" aria-current="{{ curLetter }}" style="justify-content:center">Letter</a>
+      <a class="gr-item {{ navToolbox }}" href="/toolbox/" aria-current="{{ curToolbox }}" style="justify-content:center">Toolbox</a>
+      <a class="gr-item {{ navLetter }}" href="/letter/" aria-current="{{ curLetter }}" style="justify-content:center">Letter</a>
     </nav>
     <div class="gr-divider" aria-hidden="true"><span class="gr-divider__rule"></span><span class="gr-divider__mark"></span><span class="gr-divider__rule"></span></div>
     <div style="display:flex;flex-direction:column;gap:12px;font:var(--type-caption)">
@@ -138,8 +196,8 @@ a.gm-quiet:hover{text-decoration:underline}
                 </sc-for>
               </div>
               <div class="gr-cluster" style="gap:12px">
-                <a class="gm-quiet" href="#/works"><x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="primary" glyph="gears" hint-size="190px,50px">Selected Works</x-import></a>
-                <a class="gm-quiet" href="#/letter"><x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="ghost" glyph="feather" hint-size="150px,50px">Send Letter</x-import></a>
+                <a class="gm-quiet" href="/works/"><x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="primary" glyph="gears" hint-size="190px,50px">Selected Works</x-import></a>
+                <a class="gm-quiet" href="/letter/"><x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="ghost" glyph="feather" hint-size="150px,50px">Send Letter</x-import></a>
               </div>
             </div>
             <div class="gr-panel">
@@ -198,7 +256,7 @@ a.gm-quiet:hover{text-decoration:underline}
                     <p style="margin:0;color:var(--text-muted)">{{ para.text }}</p>
                   </sc-for>
                 </div>
-                <a class="gm-quiet" href="#/record" style="font:var(--type-caption)">Open the Record →</a>
+                <a class="gm-quiet" href="/record/" style="font:var(--type-caption)">Open the Record →</a>
               </div>
             </div>
           </div>
@@ -254,7 +312,7 @@ a.gm-quiet:hover{text-decoration:underline}
 
     <sc-if value="{{ atWork }}" hint-placeholder-val="{{ false }}">
     <div class="gm-screen gr-container gr-container--lg gr-container--flush" style="display:flex;flex-direction:column;gap:28px;padding-block:clamp(20px,3vw,36px) 64px">
-      <a class="gm-quiet" href="#/works" style="font:var(--type-caption)">← Selected Works</a>
+      <a class="gm-quiet" href="/works/" style="font:var(--type-caption)">← Selected Works</a>
       <div class="gr-split gr-split--at-md gr-split--aside-end gr-split--stretch">
         <div class="gr-split__row">
           <div class="gr-panel">
@@ -367,7 +425,7 @@ a.gm-quiet:hover{text-decoration:underline}
 
     <sc-if value="{{ atEntry }}" hint-placeholder-val="{{ false }}">
     <div class="gm-screen gr-container gr-container--md gr-container--flush" style="display:flex;flex-direction:column;gap:24px;padding-block:clamp(20px,3vw,36px) 64px">
-      <a class="gm-quiet" href="#/journal" style="font:var(--type-caption)">← Journal</a>
+      <a class="gm-quiet" href="/journal/" style="font:var(--type-caption)">← Journal</a>
       <div class="gr-panel">
         <div class="gr-panel__body">
           <span class="gr-panel__corners" aria-hidden="true"></span>
@@ -760,10 +818,16 @@ a.gm-quiet:hover{text-decoration:underline}
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;scene&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;hearth&quot;,&quot;options&quot;:[&quot;hearth&quot;,&quot;night&quot;],&quot;tsType&quot;:&quot;\&quot;hearth\&quot; | \&quot;night\&quot;&quot;,&quot;section&quot;:&quot;Atmosphere&quot;},&quot;keyHints&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Atmosphere&quot;}}">
+/* Mirrors of the <title> and description in <head>. The head is static so crawlers can
+   read it without running this file; these are what the router falls back to once it
+   takes over. Change one, change the other. */
+const SITE_TITLE = "Peter Vu — Software Developer & AI Engineer";
+const SITE_NAME = "Peter Vu";
+
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const ROUTES = { works: "works", journal: "journal", record: "record", toolbox: "toolbox", letter: "letter" };
 const NAMES = { studio: "The Studio", works: "Selected Works", work: "Selected Works", journal: "Journal", entry: "Journal", record: "Record", toolbox: "Toolbox", letter: "Letter" };
-const KEYS = { "1": "#/", "2": "#/works", "3": "#/journal", "4": "#/record", "5": "#/toolbox", "6": "#/letter" };
+const KEYS = { "1": "/", "2": "/works/", "3": "/journal/", "4": "/record/", "5": "/toolbox/", "6": "/letter/" };
 const RECORD_SUBS = [
   { id: "work", glyph: "gears", label: "Work" },
   { id: "study", glyph: "book", label: "Study" },
@@ -779,49 +843,6 @@ const TOOL_TABS = [
   { id: "other", glyph: "swords", label: "Other" }
 ];
 const EMPTY_ENTRY = { title: "", org: "", location: "", dates: "", bullets: [], tech: [], link: null, hasLink: false, hasTech: false };
-const TOOLS = [
-  { name: "HTML", glyph: "simple-icons:html5", group: "web" },
-  { name: "CSS", glyph: "simple-icons:css", group: "web" },
-  { name: "JavaScript", glyph: "simple-icons:javascript", group: "web" },
-  { name: "TypeScript", glyph: "simple-icons:typescript", group: "web" },
-  { name: "React", glyph: "simple-icons:react", group: "web" },
-  { name: "Next.js", glyph: "simple-icons:nextdotjs", group: "web" },
-  { name: "Astro", glyph: "simple-icons:astro", group: "web" },
-  { name: "Tailwind", glyph: "simple-icons:tailwindcss", group: "web" },
-  { name: "Node.js", glyph: "simple-icons:nodedotjs", group: "web" },
-  { name: "Express", glyph: "simple-icons:express", group: "web" },
-  { name: "Flask", glyph: "simple-icons:flask", group: "web" },
-  { name: "FastAPI", glyph: "simple-icons:fastapi", group: "web" },
-  { name: "PostgreSQL", glyph: "simple-icons:postgresql", group: "web" },
-  { name: "SQLite", glyph: "simple-icons:sqlite", group: "web" },
-  { name: "Docker", glyph: "simple-icons:docker", group: "web" },
-  { name: "Vercel", glyph: "simple-icons:vercel", group: "web" },
-  { name: "AWS EC2", glyph: "simple-icons:amazonec2", group: "web" },
-  { name: "Python", glyph: "simple-icons:python", group: "data" },
-  { name: "R", glyph: "simple-icons:r", group: "data" },
-  { name: "PyTorch", glyph: "simple-icons:pytorch", group: "data" },
-  { name: "Keras", glyph: "simple-icons:keras", group: "data" },
-  { name: "Hugging Face", glyph: "simple-icons:huggingface", group: "data" },
-  { name: "Streamlit", glyph: "simple-icons:streamlit", group: "data" },
-  { name: "Milvus", glyph: "simple-icons:milvus", group: "data" },
-  { name: "RStudio", glyph: "simple-icons:rstudioide", group: "data" },
-  { name: "Java", glyph: "simple-icons:openjdk", group: "other" },
-  { name: "C++", glyph: "simple-icons:cplusplus", group: "other" },
-  { name: "C", glyph: "simple-icons:c", group: "other" },
-  { name: "Ruby", glyph: "simple-icons:ruby", group: "other" },
-  { name: "Common Lisp", glyph: "simple-icons:commonlisp", group: "other" },
-  { name: "Unity", glyph: "simple-icons:unity", group: "other" },
-  { name: "Godot", glyph: "simple-icons:godotengine", group: "other" },
-  { name: "GameMaker", glyph: "simple-icons:gamemaker", group: "other" },
-  { name: "Git", glyph: "simple-icons:git", group: "other" },
-  { name: "Jira", glyph: "simple-icons:jira", group: "other" },
-  { name: "Trello", glyph: "simple-icons:trello", group: "other" },
-  { name: "Markdown", glyph: "simple-icons:markdown", group: "other" },
-  { name: "LaTeX", glyph: "simple-icons:latex", group: "other" },
-  { name: "OpenAPI", glyph: "simple-icons:openapiinitiative", group: "other" },
-  { name: "Linux", glyph: "simple-icons:linux", group: "other" },
-  { name: "Neovim", glyph: "simple-icons:neovim", group: "other" }
-];
 
 class Component extends DCLogic {
   state = {
@@ -833,27 +854,55 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
-    document.documentElement.lang = "en";
     this._bodies = {};
     this._prevKey = null;
     this._prevHelp = false;
-    this._onHash = () => { this.setState({ route: this._parse(), drawer: false, help: false }); };
+    /* 404.html stashes the path it was served for and bounces here. Restoring it before
+       the first parse means the visitor lands on the screen they asked for, and the URL
+       in the bar is the one they typed. Only reachable for paths with no file on disk. */
+    try {
+      const stashed = sessionStorage.getItem("gm:redirect");
+      if (stashed) {
+        sessionStorage.removeItem("gm:redirect");
+        if (stashed.startsWith("/") && !stashed.startsWith("//")) history.replaceState(null, "", stashed);
+      }
+    } catch (e) { /* sessionStorage can throw in private modes; the home screen is a fine fallback */ }
+
+    this._onPop = () => { this.setState({ route: this._parse(), drawer: false, help: false }); };
+
+    /* One delegated listener rather than an onClick per anchor: the screens build links
+       from content, so there is no single place to attach them. */
+    this._onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest("a");
+      if (!a || !a.getAttribute) return;
+      const href = a.getAttribute("href");
+      if (!href || a.target === "_blank" || a.hasAttribute("download")) return;
+      // Leave fragments (the skip link), mailto:, and anything off-origin alone.
+      if (href.startsWith("#") || !href.startsWith("/") || href.startsWith("//")) return;
+      if (a.origin && a.origin !== location.origin) return;
+      e.preventDefault();
+      if (a.pathname !== location.pathname) this._go(a.pathname);
+    };
+
     this._onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
       if (e.key === "Escape") { if (this.state.help || this.state.drawer) this.setState({ help: false, drawer: false }); return; }
       if (e.key === "?" ) { e.preventDefault(); this.setState((s) => ({ help: !s.help })); return; }
-      if (KEYS[e.key]) { e.preventDefault(); location.hash = KEYS[e.key]; }
+      if (KEYS[e.key]) { e.preventDefault(); this._go(KEYS[e.key]); }
     };
-    window.addEventListener("hashchange", this._onHash);
+
+    window.addEventListener("popstate", this._onPop);
+    document.addEventListener("click", this._onClick);
     window.addEventListener("keydown", this._onKey);
     this.setState({ route: this._parse() });
     this._loadProjects();
     this._loadPosts();
-    this._loadJson("content/site.json", "site");
-    this._loadJson("content/record.json", "record");
-    this._loadJson("content/toolbox.json", "toolbox");
+    this._loadJson("/content/site.json", "site");
+    this._loadJson("/content/record.json", "record");
+    this._loadJson("/content/toolbox.json", "toolbox");
     this._sync();
   }
 
@@ -876,7 +925,8 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    window.removeEventListener("hashchange", this._onHash);
+    window.removeEventListener("popstate", this._onPop);
+    document.removeEventListener("click", this._onClick);
     window.removeEventListener("keydown", this._onKey);
   }
 
@@ -884,8 +934,11 @@ class Component extends DCLogic {
     const scene = this.props.scene === "night" ? "var(--scene-night)" : "var(--scene-hearth)";
     document.documentElement.style.setProperty("--surface-scene", scene);
     const r = this.state.route;
-    const who = (this.state.site || {}).name || "Portfolio";
-    let t = who;
+    /* Falls back to the literal rather than a generic placeholder: _sync runs once on
+       mount, before site.json has landed, and anything else here flashes a wrong title
+       over the one the crawler was served. */
+    const who = (this.state.site || {}).name || SITE_NAME;
+    let t = SITE_TITLE;
     if (r.name === "work" && this._project()) t = this._project().title + " — " + who;
     else if (r.name === "entry" && this._entry()) t = this._entry().title + " — " + who;
     else if (r.name !== "studio") t = (NAMES[r.name] || "") + " — " + who;
@@ -893,12 +946,22 @@ class Component extends DCLogic {
   }
 
   _parse() {
-    const seg = (location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
+    const seg = location.pathname.replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
     if (!seg.length) return { name: "studio" };
     const base = ROUTES[seg[0]];
     if (!base) return { name: "studio" };
     if (seg[1]) return { name: base === "works" ? "work" : base === "journal" ? "entry" : base, slug: decodeURIComponent(seg[1]) };
     return { name: base };
+  }
+
+  /* Every route is a real file on disk (tools/build_routes.py), so a link could just be
+     followed. Intercepting keeps it a single-page transition — no reload, no refetch of
+     the design system — while the href stays a genuine URL that middle-click, ctrl-click
+     and "copy link" all treat normally. */
+  _go(href, replace) {
+    if (replace) history.replaceState(null, "", href);
+    else history.pushState(null, "", href);
+    this.setState({ route: this._parse(), drawer: false, help: false });
   }
 
   async _loadJson(path, key) {
@@ -916,13 +979,13 @@ class Component extends DCLogic {
       tech: (e.tech || []).map((name) => ({ name })),
       hasTech: (e.tech || []).length > 0,
       hasLink: !!(e.link && e.link.href),
-      linkLabel: e.link ? e.link.label : "", linkHref: e.link ? e.link.href : "#/"
+      linkLabel: e.link ? e.link.label : "", linkHref: e.link ? e.link.href : "/"
     }));
   }
 
   async _loadProjects() {
     try {
-      const r = await fetch("content/projects.json", { cache: "no-cache" });
+      const r = await fetch("/content/projects.json", { cache: "no-cache" });
       const list = await r.json();
       this.setState({ projects: Array.isArray(list) ? list : [] });
     } catch (e) { this.setState({ projects: [] }); }
@@ -930,11 +993,11 @@ class Component extends DCLogic {
 
   async _loadPosts() {
     try {
-      const r = await fetch("content/posts/index.json", { cache: "no-cache" });
+      const r = await fetch("/content/posts/index.json", { cache: "no-cache" });
       const slugs = await r.json();
       const files = await Promise.all(slugs.map(async (slug) => {
         try {
-          const f = await fetch("content/posts/" + slug + ".md", { cache: "no-cache" });
+          const f = await fetch("/content/posts/" + slug + ".md", { cache: "no-cache" });
           if (!f.ok) return null;
           const raw = await f.text();
           const { meta, body } = this._front(raw);
@@ -955,8 +1018,12 @@ class Component extends DCLogic {
   }
 
   _front(text) {
-    const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
-    if (!m) return { meta: {}, body: text };
+    /* Normalise first. A CRLF file failed the old LF-only match, and the failure was
+       silent: every field fell back, so entries rendered titled by their slug, dated
+       nothing and all categorised "Notes". _md does the same normalisation below. */
+    const src = (text || "").replace(/\r\n/g, "\n");
+    const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (!m) return { meta: {}, body: src };
     const meta = {};
     m[1].split("\n").forEach((line) => {
       const i = line.indexOf(":");
@@ -967,7 +1034,7 @@ class Component extends DCLogic {
       else if (v === "true" || v === "false") meta[k] = v === "true";
       else meta[k] = v.replace(/^['"]|['"]$/g, "");
     });
-    return { meta, body: text.slice(m[0].length) };
+    return { meta, body: src.slice(m[0].length) };
   }
 
   _md(src) {
@@ -1056,7 +1123,7 @@ class Component extends DCLogic {
       title: p.title,
       description: p.description,
       year: (p.date || "").slice(0, 4),
-      href: "#/works/" + (p.slug || ""),
+      href: "/works/" + (p.slug || "") + "/",
       tech: (p.technologies || []).map((name) => ({ name }))
     }));
     const blanks = Math.max(0, 3 - works.length);
@@ -1074,7 +1141,7 @@ class Component extends DCLogic {
       hasDemo: !!project.deployedUrl,
       tech: (project.technologies || []).map((name) => ({ name }))
     } : { title: "", category: "", detailedDescription: "", completed: "", role: "", tech: [], hasCode: false, hasDemo: false, githubUrl: "", deployedUrl: "" };
-    const otherWorks = projects.filter((p) => p.slug !== r.slug).map((p) => ({ title: p.title, href: "#/works/" + p.slug }));
+    const otherWorks = projects.filter((p) => p.slug !== r.slug).map((p) => ({ title: p.title, href: "/works/" + p.slug + "/" }));
 
     const entryCatNames = [];
     posts.forEach((p) => { if (p.category && entryCatNames.indexOf(p.category) < 0) entryCatNames.push(p.category); });
@@ -1082,7 +1149,7 @@ class Component extends DCLogic {
     const shownPosts = posts.filter((p) => s.entryFilter === "All" || p.category === s.entryFilter);
     const entries = shownPosts.map((p) => ({
       title: p.title, summary: p.summary, category: p.category,
-      dateLabel: this._date(p.date), href: "#/journal/" + p.slug,
+      dateLabel: this._date(p.date), href: "/journal/" + p.slug + "/",
       tags: p.tags.map((name) => ({ name: "#" + name }))
     }));
 
@@ -1093,13 +1160,13 @@ class Component extends DCLogic {
       : React.createElement("p", { style: { color: "var(--text-faint)" } }, "This entry could not be read.");
 
     const recent = [];
-    if (projects[0]) recent.push({ kind: "Work", title: projects[0].title, summary: projects[0].description, date: this._date(projects[0].date), href: "#/works/" + projects[0].slug });
-    posts.slice(0, 2).forEach((p) => recent.push({ kind: "Journal", title: p.title, summary: p.summary, date: this._date(p.date), href: "#/journal/" + p.slug }));
+    if (projects[0]) recent.push({ kind: "Work", title: projects[0].title, summary: projects[0].description, date: this._date(projects[0].date), href: "/works/" + projects[0].slug + "/" });
+    posts.slice(0, 2).forEach((p) => recent.push({ kind: "Journal", title: p.title, summary: p.summary, date: this._date(p.date), href: "/journal/" + p.slug + "/" }));
 
     const rawSub = (r.name === "record" && r.slug) || "work";
     const sub = RECORD_SUBS.some((t) => t.id === rawSub) ? rawSub : "work";
     const recordSubs = RECORD_SUBS.map((t) => ({
-      label: t.label, glyph: t.glyph, href: "#/record/" + t.id,
+      label: t.label, glyph: t.glyph, href: "/record/" + t.id + "/",
       cls: t.id === sub ? "is-active" : "", cur: t.id === sub ? "page" : "false"
     }));
     const tb = s.toolbox || {};
@@ -1156,8 +1223,8 @@ class Component extends DCLogic {
       emptyJournal: s.posts === null ? "Reading entries." : "No entries yet.",
       hasFeatured: !!featuredPost && s.entryFilter === "All",
       featured: featuredPost
-        ? { title: featuredPost.title, summary: featuredPost.summary, category: featuredPost.category, dateLabel: this._date(featuredPost.date), href: "#/journal/" + featuredPost.slug }
-        : { title: "", summary: "", category: "", dateLabel: "", href: "#/journal" },
+        ? { title: featuredPost.title, summary: featuredPost.summary, category: featuredPost.category, dateLabel: this._date(featuredPost.date), href: "/journal/" + featuredPost.slug + "/" }
+        : { title: "", summary: "", category: "", dateLabel: "", href: "/journal/" },
       entry: post
         ? { title: post.title, summary: post.summary, category: post.category, dateLabel: this._date(post.date), tags: post.tags.map((name) => ({ name: "#" + name })) }
         : { title: "Entry not found", summary: "", category: "Journal", dateLabel: "", tags: [] },
@@ -1201,7 +1268,7 @@ class Component extends DCLogic {
       competitionEntries: this._entries(rec.competitions),
       noCompetitions: !(rec.competitions || []).length,
       researchParas: (research.interests || []).map((text) => ({ text })),
-      researchLink: research.link || { label: "", href: "#/" },
+      researchLink: research.link || { label: "", href: "/" },
       hasResearchLink: !!(research.link && research.link.href),
       publications: research.publications || [],
       noPublications: !(research.publications || []).length,

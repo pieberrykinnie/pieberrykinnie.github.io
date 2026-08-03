@@ -1,0 +1,17 @@
+# Normalise line endings in the repository to LF.
+#
+# The Markdown journal entries were committed with CRLF, which silently broke the
+# frontmatter parser in index.html for every entry. That parser is CRLF-tolerant now,
+# but content served verbatim to a browser should not carry Windows line endings in the
+# first place.
+
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.woff binary
+*.woff2 binary

@@ -774,10 +774,16 @@ a.gm-quiet:hover{text-decoration:underline}
             <div class="gr-panel__body">
               <span class="gr-panel__corners" aria-hidden="true"></span>
               <h2 class="gr-panel__title">Send Letter</h2>
+              <!-- on-change, not onChange. The runtime reads this template back out of the
+                   parsed DOM, where HTML has already lowercased every attribute name, so an
+                   onChange here arrives at the component as a dead `onchange` prop and the
+                   fields become read-only. Kebab is camelised on the way into an x-import,
+                   which survives the round trip. Native elements are exempt — the form's
+                   onSubmit below goes through the runtime's DOM event map. -->
               <form onSubmit="{{ sendLetter }}" style="display:flex;flex-direction:column;gap:16px">
-                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Name" name="name" value="{{ formName }}" onChange="{{ setName }}" required="{{ true }}" hint-size="100%,76px"></x-import>
-                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Subject" name="subject" value="{{ formSubject }}" onChange="{{ setSubject }}" hint-size="100%,76px"></x-import>
-                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Message" name="message" multiline="{{ true }}" rows="{{ 6 }}" value="{{ formMessage }}" onChange="{{ setMessage }}" required="{{ true }}" hint="{{ mailHint }}" hint-size="100%,160px"></x-import>
+                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Name" name="name" value="{{ formName }}" on-change="{{ setName }}" required="{{ true }}" hint-size="100%,76px"></x-import>
+                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Subject" name="subject" value="{{ formSubject }}" on-change="{{ setSubject }}" hint-size="100%,76px"></x-import>
+                <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Field" label="Message" name="message" multiline="{{ true }}" rows="{{ 6 }}" value="{{ formMessage }}" on-change="{{ setMessage }}" required="{{ true }}" hint="{{ mailHint }}" hint-size="100%,160px"></x-import>
                 <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" type="submit" variant="primary" glyph="feather" block="{{ true }}" hint-size="100%,50px">Send Letter</x-import>
               </form>
             </div>
@@ -803,7 +809,8 @@ a.gm-quiet:hover{text-decoration:underline}
               <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Keycap" label="Close" wide="{{ true }}" hint-size="100%,32px">Esc</x-import>
             </div>
             <div style="height:20px"></div>
-            <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="secondary" block="{{ true }}" onClick="{{ closeHelp }}" hint-size="100%,50px">Close</x-import>
+            <!-- on-click, not onClick — see the note on the letter form. -->
+            <x-import component-from-global-scope="GrimoireDesignSystem_ffa386.Button" variant="secondary" block="{{ true }}" on-click="{{ closeHelp }}" hint-size="100%,50px">Close</x-import>
           </div>
         </div>
       </div>
